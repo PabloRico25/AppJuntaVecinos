@@ -78,7 +78,7 @@ dependencies {
     implementation(libs.zxing.core)
     implementation(libs.play.services.code.scanner)
     testImplementation(libs.junit)
-    // No visto en clase: Kotest (pruebas escritas como frases), MockK (objetos falsos) y coroutines-test (probar código con corrutinas).
+    // Visto en clase (Guía 15): Kotest para los ViewModel y la lógica, MockK para los objetos falsos y coroutines-test para probar corrutinas.
     testImplementation(libs.kotest.runner.junit5)
     testImplementation(libs.kotest.assertions.core)
     testImplementation(libs.mockk)

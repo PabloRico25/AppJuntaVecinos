@@ -60,7 +60,7 @@ fun BotonTexto(
     )
 }
 
-// No visto en clase: MutableInteractionSource y collectIsPressedAsState dicen cuándo un botón está presionado, y graphicsLayer
+// No visto en clase: MutableInteractionSource y collectIsPressedAsState dicen cuándo un botón está presionado, y graphicsLayer (que sí se vio en MiApp - Estado)
 // lo escala sin volver a medir la pantalla.
 // Mientras se mantiene presionado, un botón se achica a 0,97 y vuelve al soltarlo, en 120 ms (kit de diseño: "Botón
 // principal al presionar"). Con "Reducir animaciones" no se mueve. Devuelve la fuente de eventos y la escala.

@@ -36,7 +36,7 @@ private val LightColorScheme = lightColorScheme(
     onError = SobreErrorClaro
 )
 
-// No visto en clase: darkColorScheme define la paleta oscura e isSystemInDarkTheme() dice si el teléfono está en modo oscuro.
+// darkColorScheme e isSystemInDarkTheme() vienen en la plantilla Theme.kt de Android Studio, igual que en los ejemplos del docente. La paleta oscura es propia.
 private val DarkColorScheme = darkColorScheme(
     primary = AcentoOscuro,
     onPrimary = SobreAcento,

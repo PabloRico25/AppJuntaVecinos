@@ -130,7 +130,9 @@ Si el teléfono ya tenía la app instalada con otra firma, hay que desinstalarla
 
 ## Pruebas
 
-157 pruebas unitarias en `app/src/test`, con Kotest, MockK y coroutines-test. Cubren las reglas de fechas, bloques horarios, QR y puerta, el resumen financiero, las validaciones, los mensajes de error del servidor, el `TokenInterceptor`, el repositorio y los ViewModel del login, nueva reserva, mis reservas y disponibilidad. Se ejecutan con `gradlew testDebugUnitTest`. No hay pruebas de pantalla instrumentadas: ver [DECISIONES.md](DECISIONES.md).
+157 pruebas unitarias en `app/src/test`, con Kotest, MockK y coroutines-test. Cubren las reglas de fechas, bloques horarios, QR y puerta, el resumen financiero, las validaciones, los mensajes de error del servidor, el `TokenInterceptor`, el repositorio y los ViewModel del login, nueva reserva, mis reservas y disponibilidad. Se ejecutan con `gradlew testDebugUnitTest`.
+
+Además hay 16 pruebas de pantalla con Compose UI Test en `app/src/androidTest`, como pide la Guía 15. Muestran la pantalla de verdad y la tocan como lo haría una persona: el Login con sus validaciones y el gesto de 7 toques de la puerta, la sesión vencida, la solicitud enviada, los errores con y sin botón Reintentar, el resultado de la puerta, las tarjetas de reserva y el botón que pasa debajo del campo con letra muy grande. Ninguna depende de la respuesta del servidor. Necesitan un teléfono o un emulador y se ejecutan con `gradlew connectedDebugAndroidTest`. Las pantallas que dependen de los datos del servidor, como Mis reservas o Nueva reserva, no tienen prueba de pantalla: se revisaron a mano en teléfonos.
 
 El backend tiene otras 68 pruebas propias.
 
@@ -248,22 +250,20 @@ Las integramos por nuestra cuenta. Las herramientas externas, con el permiso del
 | `BackHandler` y `keepScreenOn` | `ui/screens/PuertaScreen.kt` | Bloquean el botón atrás y mantienen la pantalla encendida |
 | `verticalScroll` | Disponibilidad, Escanear, Nueva reserva, Registrar pago, Resumen y Ticket QR | Permite recorrer la pantalla hacia abajo |
 | `imePadding` | `MainActivity.kt` | Deja sitio al teclado para que no tape lo que se escribe |
-| `KeyboardOptions` y `KeyboardActions` | `ui/screens/LoginScreen.kt` | Teclado de correo y tecla de confirmar |
+| `KeyboardActions` (`KeyboardOptions` sí se vio) | `ui/screens/LoginScreen.kt` | Qué hace la tecla de confirmar del teclado |
 | `toggleable` | Nueva reserva y Registrar pago | Tocar el texto de una casilla también la marca |
 | `LifecycleEventObserver` | `ui/components/ActualizarAlVolver.kt` | Las listas vuelven a pedir sus datos cada vez que se muestran |
 | `LocalDensity.fontScale` | `ui/components/FilaCampoYBoton.kt` | Con letra muy grande, el botón pasa debajo del campo |
 | `LocalSoftwareKeyboardController` | `ui/screens/LoginScreen.kt` | Oculta el teclado al enviar el login |
 | `combine` | Resumen | Junta varios flujos de datos en uno |
 | `navArgument` | `navigation/AppNavigation.kt` | Pasa el número de la reserva al Detalle y al Ticket QR |
-| `darkColorScheme` e `isSystemInDarkTheme()` | `ui/theme/Theme.kt` | Definen la paleta oscura y eligen la clara o la oscura según el modo del teléfono |
-| `MutableInteractionSource` y `graphicsLayer` | `ui/components/Botones.kt` y `Movimiento.kt` | El botón se achica al presionarlo y el campo con error se sacude |
+| `MutableInteractionSource` y `translationX` (`graphicsLayer` sí se vio) | `ui/components/Botones.kt` y `Movimiento.kt` | El botón se achica al presionarlo y el campo con error se sacude |
 | `Animatable` con retraso | `ui/components/Tarjetas.kt` | Las barras de gastos de Finanzas crecen en secuencia, una tras otra |
 | Colores propios en un `CompositionLocal` | `ui/theme/ColoresJunta.kt` | Colores de estado que Material no trae |
 | Fuente variable | `ui/theme/Type.kt` | Nunito Sans en todos sus pesos desde un solo archivo, y Poppins en el logo |
-| `Canvas` y `PathParser` | `ui/components/Ilustraciones.kt` | Dibujan las ilustraciones por código, incluida la casa animada del indicador de carga |
+| `PathParser` (`Canvas` sí se vio) | `ui/components/Ilustraciones.kt` | Convierte el trazo de un SVG en una figura, para dibujar las ilustraciones por código, incluida la casa animada del indicador de carga |
 | "Reducir animaciones" | `ui/components/Esqueletos.kt` | Las animaciones se saltan si el teléfono lo pide |
 | `widthIn` | `ui/components/ContenidoCentrado.kt` | Limita el ancho máximo del contenido en pantallas grandes |
-| Kotest, MockK y coroutines-test | `app/build.gradle.kts` | Pruebas unitarias |
 
 ## Limitaciones
 

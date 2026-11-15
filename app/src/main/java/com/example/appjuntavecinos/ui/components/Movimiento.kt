@@ -34,7 +34,7 @@ fun Modifier.aparecerEscalonado(indice: Int): Modifier {
     }
 }
 
-// No visto en clase: graphicsLayer mueve un elemento (translationX) sin volver a medir la pantalla.
+// graphicsLayer se vio en el ejemplo MiApp - Estado. No visto en clase: translationX, que mueve un elemento sin volver a medir la pantalla.
 // Un campo que acaba de quedar con error se sacude una vez, 6 dp a cada lado en 320 ms (kit de diseño: "Campo con
 // error"). La clave es el mensaje: cuando aparece o cambia, corre de nuevo. Sin error no se mueve, y con
 // "Reducir animaciones" tampoco.

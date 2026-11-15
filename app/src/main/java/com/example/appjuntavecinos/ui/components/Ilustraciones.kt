@@ -38,7 +38,7 @@ import com.example.appjuntavecinos.utils.estadoSolicitudEnviada
 import com.example.appjuntavecinos.utils.opacidadCuadritoCargando
 import com.example.appjuntavecinos.utils.parpadeoQr
 
-// No visto en clase: Canvas dibuja formas por código y PathParser convierte un trazo escrito como texto (el del SVG) en una figura.
+// Canvas se vio en el ejemplo MiApp - Estado. No visto en clase: PathParser, que convierte un trazo escrito como texto (el del SVG) en una figura.
 // Dos ilustraciones del kit de diseño (sin_conexion y solicitud_enviada) dibujadas con Canvas, sin librerías
 // extra. Todo está en una escala de 240 x 240 y se amplía al tamaño pedido. Los tiempos de cada pieza están en
 // MovimientoUtils.kt. Con "Reducir animaciones" se ve el cuadro final, quieto.
@@ -179,7 +179,7 @@ fun IlustracionSolicitudEnviada(modifier: Modifier = Modifier, tamano: Dp = 190.
     }
 }
 
-// Indicador de carga con la marca (animación "cargando" de Designer): la casa con la puerta de tres cuadritos tipo QR,
+// Indicador de carga con la marca (animación "cargando" del kit de diseño): la casa con la puerta de tres cuadritos tipo QR,
 // que se encienden uno tras otro en un bucle de 1,8 s. La casa, la puerta y el suelo quedan quietos. Con "Reducir
 // animaciones" los tres cuadritos quedan encendidos.
 @Composable
@@ -216,7 +216,7 @@ fun IndicadorDeCarga(modifier: Modifier = Modifier, tamano: Dp = 120.dp) {
     }
 }
 
-// Animación "qr_scan" completa (Designer: 02_animaciones/svg/qr_scan.svg): las cuatro esquinas del marco, los módulos de un QR
+// Animación "qr_scan" completa (kit de diseño: 02_animaciones/svg/qr_scan.svg): las cuatro esquinas del marco, los módulos de un QR
 // que parpadean suave, los tres cuadrados de posición y una línea naranja que sube y baja. Con "Reducir animaciones" queda
 // quieta, con la línea a mitad de camino.
 @Composable
