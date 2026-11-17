@@ -41,7 +41,7 @@ import androidx.navigation.navArgument
 import com.example.appjuntavecinos.data.remote.EventosSesion
 import com.example.appjuntavecinos.ui.components.CabeceraSesion
 import com.example.appjuntavecinos.ui.components.ContenidoCentrado
-import com.example.appjuntavecinos.ui.components.animacionesActivas
+import com.example.appjuntavecinos.ui.components.estados.animacionesActivas
 import com.example.appjuntavecinos.ui.screens.DetalleReservaScreen
 import com.example.appjuntavecinos.ui.screens.DisponibilidadScreen
 import com.example.appjuntavecinos.ui.screens.EscanearScreen

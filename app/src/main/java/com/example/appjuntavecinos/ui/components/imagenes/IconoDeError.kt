@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.imagenes
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Warning

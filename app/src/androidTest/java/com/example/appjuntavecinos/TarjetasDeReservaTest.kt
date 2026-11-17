@@ -6,8 +6,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.appjuntavecinos.ui.components.EtiquetaEstado
-import com.example.appjuntavecinos.ui.components.TarjetaReserva
+import com.example.appjuntavecinos.ui.components.tarjetas.EtiquetaEstado
+import com.example.appjuntavecinos.ui.components.tarjetas.TarjetaReserva
 import com.example.appjuntavecinos.ui.theme.AppJuntaVecinosTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule

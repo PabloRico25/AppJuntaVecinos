@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.botones
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

@@ -8,6 +8,7 @@ import com.example.appjuntavecinos.data.model.PagoEntity
 import com.example.appjuntavecinos.data.model.ReservaEntity
 import com.example.appjuntavecinos.data.model.UsuarioEntity
 import com.example.appjuntavecinos.data.repository.JuntaRepository
+import com.example.appjuntavecinos.ui.components.ActualizarAlVolver
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

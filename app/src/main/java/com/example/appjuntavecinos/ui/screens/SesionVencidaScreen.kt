@@ -6,7 +6,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.example.appjuntavecinos.ui.components.EstadoDeError
+import com.example.appjuntavecinos.ui.components.estados.EstadoDeError
 
 // Lo que ve la persona cuando el servidor rechaza su sesión: se le explica y se le lleva al login.
 @Composable

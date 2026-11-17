@@ -1,8 +1,9 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.estados
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import com.example.appjuntavecinos.R
+import com.example.appjuntavecinos.ui.components.imagenes.IlustracionSinConexion
 import com.example.appjuntavecinos.utils.partirMensaje
 
 // El estado completo de un error, armado a partir del mensaje que ya produce la app: el ícono se elige según

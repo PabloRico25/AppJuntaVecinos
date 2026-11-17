@@ -5,7 +5,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.appjuntavecinos.ui.components.EstadoDeError
+import com.example.appjuntavecinos.ui.components.estados.EstadoDeError
 import com.example.appjuntavecinos.ui.screens.SesionVencidaScreen
 import com.example.appjuntavecinos.ui.screens.SolicitudEnviadaScreen
 import com.example.appjuntavecinos.ui.theme.AppJuntaVecinosTheme

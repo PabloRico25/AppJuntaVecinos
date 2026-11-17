@@ -20,7 +20,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.appjuntavecinos.ui.components.IndicadorDeCarga
+import com.example.appjuntavecinos.ui.components.imagenes.IndicadorDeCarga
 import com.example.appjuntavecinos.utils.armarCodigoCorto
 import com.example.appjuntavecinos.utils.armarContenidoQr
 import com.example.appjuntavecinos.utils.fechaParaMostrar

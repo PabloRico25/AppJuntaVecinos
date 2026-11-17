@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.tarjetas
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -10,6 +10,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import com.example.appjuntavecinos.ui.components.estados.animacionesActivas
 import com.example.appjuntavecinos.utils.CurvaJunta
 import com.example.appjuntavecinos.utils.DURACION_NORMAL_MS
 import com.example.appjuntavecinos.utils.debeAparecerEscalonado

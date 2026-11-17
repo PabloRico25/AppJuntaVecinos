@@ -29,11 +29,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.appjuntavecinos.R
-import com.example.appjuntavecinos.ui.components.BotonContorno
-import com.example.appjuntavecinos.ui.components.BotonJunta
-import com.example.appjuntavecinos.ui.components.IconoDeError
-import com.example.appjuntavecinos.ui.components.IlustracionQrScan
-import com.example.appjuntavecinos.ui.components.sacudirSiHayError
+import com.example.appjuntavecinos.ui.components.botones.BotonContorno
+import com.example.appjuntavecinos.ui.components.botones.BotonJunta
+import com.example.appjuntavecinos.ui.components.imagenes.IconoDeError
+import com.example.appjuntavecinos.ui.components.imagenes.IlustracionQrScan
+import com.example.appjuntavecinos.ui.components.tarjetas.sacudirSiHayError
 import com.example.appjuntavecinos.ui.theme.JuntaTheme
 import com.example.appjuntavecinos.utils.EstadoIngreso
 import com.example.appjuntavecinos.utils.fechaParaMostrar

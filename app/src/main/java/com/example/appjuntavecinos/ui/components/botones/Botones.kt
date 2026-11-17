@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.botones
 
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
@@ -19,6 +19,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import com.example.appjuntavecinos.ui.components.estados.animacionesActivas
 import com.example.appjuntavecinos.utils.CurvaJunta
 
 // Material pinta por defecto el texto de estos dos botones con el color primario, que aquí es naranja:

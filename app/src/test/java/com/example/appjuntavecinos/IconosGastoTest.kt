@@ -1,7 +1,7 @@
 package com.example.appjuntavecinos
 
-import com.example.appjuntavecinos.ui.components.CategoriaDeGasto
-import com.example.appjuntavecinos.ui.components.categoriaDeGasto
+import com.example.appjuntavecinos.ui.components.imagenes.CategoriaDeGasto
+import com.example.appjuntavecinos.ui.components.imagenes.categoriaDeGasto
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 

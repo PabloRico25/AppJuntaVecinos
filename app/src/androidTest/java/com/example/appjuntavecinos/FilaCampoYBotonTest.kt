@@ -12,7 +12,7 @@ import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.appjuntavecinos.ui.components.FilaCampoYBoton
+import com.example.appjuntavecinos.ui.components.botones.FilaCampoYBoton
 import com.example.appjuntavecinos.ui.theme.AppJuntaVecinosTheme
 import org.junit.Assert.assertTrue
 import org.junit.Rule

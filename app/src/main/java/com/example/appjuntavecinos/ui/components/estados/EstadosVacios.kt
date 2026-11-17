@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.estados
 
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image

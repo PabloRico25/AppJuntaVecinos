@@ -21,6 +21,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
 import com.example.appjuntavecinos.data.model.DependenciaComunitariaEntity
+import com.example.appjuntavecinos.ui.components.botones.BotonContorno
+import com.example.appjuntavecinos.ui.components.botones.BotonJunta
+import com.example.appjuntavecinos.ui.components.estados.BannerError
 
 @Composable
 fun ActivarPuertaDialog(

@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.estados
 
 import android.provider.Settings
 import androidx.compose.animation.core.LinearEasing

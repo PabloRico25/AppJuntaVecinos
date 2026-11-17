@@ -34,6 +34,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.appjuntavecinos.R
+import com.example.appjuntavecinos.ui.components.estados.animacionesActivas
 import com.example.appjuntavecinos.ui.theme.JuntaTheme
 import com.example.appjuntavecinos.utils.CurvaJunta
 import com.example.appjuntavecinos.utils.DURACION_ENFASIS_MS

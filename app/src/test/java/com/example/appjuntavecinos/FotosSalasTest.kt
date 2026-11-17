@@ -1,6 +1,6 @@
 package com.example.appjuntavecinos
 
-import com.example.appjuntavecinos.ui.components.fotoDeSala
+import com.example.appjuntavecinos.ui.components.imagenes.fotoDeSala
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 

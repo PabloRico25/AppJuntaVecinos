@@ -26,8 +26,8 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.appjuntavecinos.R
-import com.example.appjuntavecinos.ui.components.BotonJunta
-import com.example.appjuntavecinos.ui.components.IlustracionSolicitudEnviada
+import com.example.appjuntavecinos.ui.components.botones.BotonJunta
+import com.example.appjuntavecinos.ui.components.imagenes.IlustracionSolicitudEnviada
 import com.example.appjuntavecinos.ui.theme.JuntaTheme
 
 // Lo que ve el vecino al enviar una reserva: confirma que salió y explica qué pasa ahora.

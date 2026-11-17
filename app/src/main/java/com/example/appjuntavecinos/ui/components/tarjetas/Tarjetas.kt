@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.tarjetas
 
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.animateColorAsState
@@ -43,6 +43,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.appjuntavecinos.R
+import com.example.appjuntavecinos.ui.components.estados.animacionesActivas
+import com.example.appjuntavecinos.ui.components.imagenes.CategoriaDeGasto
 import com.example.appjuntavecinos.ui.theme.JuntaTheme
 import com.example.appjuntavecinos.utils.CurvaJunta
 import com.example.appjuntavecinos.utils.DURACION_ENFASIS_MS

@@ -16,6 +16,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import com.example.appjuntavecinos.ui.components.imagenes.IconoDeError
+import com.example.appjuntavecinos.ui.components.tarjetas.sacudirSiHayError
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
