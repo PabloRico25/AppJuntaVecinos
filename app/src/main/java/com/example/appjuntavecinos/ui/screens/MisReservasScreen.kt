@@ -17,16 +17,16 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.appjuntavecinos.R
-import com.example.appjuntavecinos.ui.components.ActualizarAlVolver
 import com.example.appjuntavecinos.ui.components.botones.BotonJunta
 import com.example.appjuntavecinos.ui.components.estados.EsqueletoListaReservas
 import com.example.appjuntavecinos.ui.components.estados.EstadoDeError
 import com.example.appjuntavecinos.ui.components.estados.EstadoVacio
 import com.example.appjuntavecinos.ui.components.estados.FranjaAviso
+import com.example.appjuntavecinos.ui.components.estructura.ActualizarAlVolver
+import com.example.appjuntavecinos.ui.components.imagenes.fotoDeSala
 import com.example.appjuntavecinos.ui.components.tarjetas.TarjetaReserva
 import com.example.appjuntavecinos.ui.components.tarjetas.aparecerEscalonado
-import com.example.appjuntavecinos.ui.components.imagenes.fotoDeSala
-import com.example.appjuntavecinos.utils.fechaParaMostrar
+import com.example.appjuntavecinos.utils.formato.fechaParaMostrar
 import com.example.appjuntavecinos.viewmodel.MisReservasViewModel
 
 @Composable

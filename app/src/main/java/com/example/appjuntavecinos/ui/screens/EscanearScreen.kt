@@ -35,8 +35,8 @@ import com.example.appjuntavecinos.ui.components.imagenes.IconoDeError
 import com.example.appjuntavecinos.ui.components.imagenes.IlustracionQrScan
 import com.example.appjuntavecinos.ui.components.tarjetas.sacudirSiHayError
 import com.example.appjuntavecinos.ui.theme.JuntaTheme
-import com.example.appjuntavecinos.utils.EstadoIngreso
-import com.example.appjuntavecinos.utils.fechaParaMostrar
+import com.example.appjuntavecinos.utils.formato.fechaParaMostrar
+import com.example.appjuntavecinos.utils.puerta.EstadoIngreso
 import com.example.appjuntavecinos.viewmodel.EscanearViewModel
 import com.google.mlkit.vision.codescanner.GmsBarcodeScanning
 

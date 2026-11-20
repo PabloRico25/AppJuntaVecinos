@@ -1,6 +1,8 @@
-package com.example.appjuntavecinos.utils
+package com.example.appjuntavecinos.utils.puerta
 
 import com.example.appjuntavecinos.data.model.ReservaEntity
+import com.example.appjuntavecinos.utils.formato.horaActual
+import com.example.appjuntavecinos.utils.validacion.hashClave
 
 private const val MARCA = "JV1"
 private const val CLAVE_FIRMA = "JuntaZaror-2026"
@@ -20,11 +22,11 @@ data class DatosCodigoCorto(
 )
 
 enum class EstadoIngreso {
-    VALIDO,FUERA_DE_HORARIO,NO_VALIDO
+    VALIDO, FUERA_DE_HORARIO, NO_VALIDO
 }
 
 fun armarContenidoQr(reserva: ReservaEntity, nombreVecino: String): String {
-    val cuerpo = listOf(MARCA,reserva.id.toString(),reserva.dependenciaId.toString(),reserva.fecha,
+    val cuerpo = listOf(MARCA, reserva.id.toString(), reserva.dependenciaId.toString(), reserva.fecha,
         reserva.horaInicio, reserva.horaFin, nombreVecino.replace("|", " ")
     ).joinToString("|")
     return cuerpo + "|" + firmar(cuerpo)

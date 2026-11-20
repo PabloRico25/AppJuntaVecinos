@@ -1,13 +1,13 @@
 package com.example.appjuntavecinos
 
-import com.example.appjuntavecinos.utils.debeAparecerEscalonado
-import com.example.appjuntavecinos.utils.desplazamientoSacudida
-import com.example.appjuntavecinos.utils.escalaPop
-import com.example.appjuntavecinos.utils.estadoSinConexion
-import com.example.appjuntavecinos.utils.estadoSolicitudEnviada
-import com.example.appjuntavecinos.utils.progresoDeTramo
-import com.example.appjuntavecinos.utils.pulso
-import com.example.appjuntavecinos.utils.retrasoEscalonado
+import com.example.appjuntavecinos.utils.interfaz.debeAparecerEscalonado
+import com.example.appjuntavecinos.utils.interfaz.desplazamientoSacudida
+import com.example.appjuntavecinos.utils.interfaz.escalaPop
+import com.example.appjuntavecinos.utils.interfaz.estadoSinConexion
+import com.example.appjuntavecinos.utils.interfaz.estadoSolicitudEnviada
+import com.example.appjuntavecinos.utils.interfaz.progresoDeTramo
+import com.example.appjuntavecinos.utils.interfaz.pulso
+import com.example.appjuntavecinos.utils.interfaz.retrasoEscalonado
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.floats.plusOrMinus
 import io.kotest.matchers.shouldBe

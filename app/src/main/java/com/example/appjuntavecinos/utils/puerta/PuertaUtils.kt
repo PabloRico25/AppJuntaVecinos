@@ -1,4 +1,6 @@
-package com.example.appjuntavecinos.utils
+package com.example.appjuntavecinos.utils.puerta
+
+import com.example.appjuntavecinos.utils.formato.horaActual
 
 enum class EstadoPuerta {
     ABIERTA,
@@ -24,9 +26,15 @@ data class ResultadoPuerta(
     val motivo: MotivoPuerta = if (estado == EstadoPuerta.ABIERTA) MotivoPuerta.ABIERTA else MotivoPuerta.NO_VALIDO
 )
 
-fun evaluarPuerta(texto: String,salaDeLaPuerta:Int,fechaHoy:String,horaActual:String,
-                  reservasUsadas:Set<Int>):ResultadoPuerta {val datos = leerContenidoQr(texto)?:
-                  return ResultadoPuerta(EstadoPuerta.CERRADA,"Código no válido", motivo = MotivoPuerta.NO_VALIDO)
+fun evaluarPuerta(
+    texto: String,
+    salaDeLaPuerta: Int,
+    fechaHoy: String,
+    horaActual: String,
+    reservasUsadas: Set<Int>
+): ResultadoPuerta {
+    val datos = leerContenidoQr(texto)
+        ?: return ResultadoPuerta(EstadoPuerta.CERRADA, "Código no válido", motivo = MotivoPuerta.NO_VALIDO)
 
     if (datos.dependenciaId != salaDeLaPuerta) {
         return ResultadoPuerta(EstadoPuerta.CERRADA, "Este código es de otra sala", motivo = MotivoPuerta.OTRA_SALA)
@@ -40,7 +48,7 @@ fun evaluarPuerta(texto: String,salaDeLaPuerta:Int,fechaHoy:String,horaActual:St
         return ResultadoPuerta(EstadoPuerta.CERRADA, "Este código ya se usó", motivo = MotivoPuerta.YA_USADO)
     }
 
-    return ResultadoPuerta(EstadoPuerta.ABIERTA,"Bienvenido/a, " + datos.nombreVecino,
+    return ResultadoPuerta(EstadoPuerta.ABIERTA, "Bienvenido/a, " + datos.nombreVecino,
         datos.reservaId
     )
 }

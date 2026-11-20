@@ -1,6 +1,6 @@
 package com.example.appjuntavecinos
 
-import com.example.appjuntavecinos.utils.hashClave
+import com.example.appjuntavecinos.utils.validacion.hashClave
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.shouldNotBe

@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.utils
+package com.example.appjuntavecinos.utils.finanzas
 
 import com.example.appjuntavecinos.data.model.PagoEntity
 

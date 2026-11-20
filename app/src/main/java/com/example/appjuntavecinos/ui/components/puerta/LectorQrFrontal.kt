@@ -1,7 +1,7 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.puerta
 
-import androidx.camera.core.CameraSelector
 import androidx.annotation.OptIn
+import androidx.camera.core.CameraSelector
 import androidx.camera.core.ExperimentalGetImage
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.Preview
@@ -24,7 +24,6 @@ import com.google.mlkit.vision.common.InputImage
 import java.util.concurrent.Executors
 
 // No visto en clase (lo integramos con permiso del docente): CameraX y ML Kit leen el QR con la cámara frontal.
-// Lector de QR propio con la cámara FRONTAL.
 // Por qué no usamos el lector de Google (GmsBarcodeScanning): no permite elegir la cámara.
 // Aquí se juntan dos librerías:
 //   - CameraX: abre la cámara y muestra la vista previa (PreviewView).

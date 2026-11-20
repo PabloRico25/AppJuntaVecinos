@@ -5,11 +5,11 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.example.appjuntavecinos.ui.components.ResultadoDePuerta
+import com.example.appjuntavecinos.ui.components.puerta.ResultadoDePuerta
 import com.example.appjuntavecinos.ui.theme.AppJuntaVecinosTheme
-import com.example.appjuntavecinos.utils.EstadoPuerta
-import com.example.appjuntavecinos.utils.MotivoPuerta
-import com.example.appjuntavecinos.utils.ResultadoPuerta
+import com.example.appjuntavecinos.utils.puerta.EstadoPuerta
+import com.example.appjuntavecinos.utils.puerta.MotivoPuerta
+import com.example.appjuntavecinos.utils.puerta.ResultadoPuerta
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test

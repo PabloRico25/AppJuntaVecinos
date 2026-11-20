@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.utils
+package com.example.appjuntavecinos.utils.interfaz
 
 import androidx.compose.animation.core.CubicBezierEasing
 import kotlin.math.PI

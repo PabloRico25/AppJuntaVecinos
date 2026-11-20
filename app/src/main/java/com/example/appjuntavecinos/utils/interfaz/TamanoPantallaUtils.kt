@@ -1,5 +1,5 @@
-package com.example.appjuntavecinos.utils
-// diseño adaptable de tamaños y diseños @OptIn marco experimental
+package com.example.appjuntavecinos.utils.interfaz
+// No visto en clase: la clase de tamaño de ventana dice si la pantalla es angosta, mediana o ancha.
 import androidx.activity.compose.LocalActivity
 import androidx.compose.material3.windowsizeclass.ExperimentalMaterial3WindowSizeClassApi
 import androidx.compose.material3.windowsizeclass.WindowWidthSizeClass

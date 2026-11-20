@@ -34,17 +34,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.appjuntavecinos.R
-import com.example.appjuntavecinos.ui.components.ActualizarAlVolver
-import com.example.appjuntavecinos.ui.components.tarjetas.BarraDeGasto
 import com.example.appjuntavecinos.ui.components.botones.BotonTexto
-import com.example.appjuntavecinos.ui.components.tarjetas.FichaDeGasto
 import com.example.appjuntavecinos.ui.components.estados.IlustracionDeKit
-import com.example.appjuntavecinos.ui.components.tarjetas.TarjetaBlanca
+import com.example.appjuntavecinos.ui.components.estructura.ActualizarAlVolver
 import com.example.appjuntavecinos.ui.components.imagenes.categoriaDeGasto
+import com.example.appjuntavecinos.ui.components.tarjetas.BarraDeGasto
+import com.example.appjuntavecinos.ui.components.tarjetas.FichaDeGasto
+import com.example.appjuntavecinos.ui.components.tarjetas.TarjetaBlanca
 import com.example.appjuntavecinos.ui.theme.JuntaTheme
-import com.example.appjuntavecinos.utils.ResumenFinanciero
-import com.example.appjuntavecinos.utils.anchoDeVentana
-import com.example.appjuntavecinos.utils.nombreDelMes
+import com.example.appjuntavecinos.utils.finanzas.ResumenFinanciero
+import com.example.appjuntavecinos.utils.formato.nombreDelMes
+import com.example.appjuntavecinos.utils.interfaz.anchoDeVentana
 import com.example.appjuntavecinos.viewmodel.ResumenViewModel
 
 @Composable

@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.estructura
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect

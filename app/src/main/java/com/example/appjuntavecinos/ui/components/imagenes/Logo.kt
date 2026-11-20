@@ -28,8 +28,8 @@ import androidx.compose.ui.unit.sp
 import com.example.appjuntavecinos.R
 import com.example.appjuntavecinos.ui.components.estados.animacionesActivas
 import com.example.appjuntavecinos.ui.theme.Poppins
-import com.example.appjuntavecinos.utils.CurvaJunta
-import com.example.appjuntavecinos.utils.DURACION_ENFASIS_MS
+import com.example.appjuntavecinos.utils.interfaz.CurvaJunta
+import com.example.appjuntavecinos.utils.interfaz.DURACION_ENFASIS_MS
 import kotlinx.coroutines.delay
 
 // El logo de Junta Zaror: el símbolo (la C, la torre J, la Z, el avión y la casa con la puerta de tres cuadritos)

@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.puerta
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -24,6 +24,7 @@ import com.example.appjuntavecinos.data.model.DependenciaComunitariaEntity
 import com.example.appjuntavecinos.ui.components.botones.BotonContorno
 import com.example.appjuntavecinos.ui.components.botones.BotonJunta
 import com.example.appjuntavecinos.ui.components.estados.BannerError
+import com.example.appjuntavecinos.ui.components.estructura.MenuDesplegable
 
 @Composable
 fun ActivarPuertaDialog(

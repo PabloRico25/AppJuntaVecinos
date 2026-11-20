@@ -22,18 +22,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.appjuntavecinos.R
-import com.example.appjuntavecinos.ui.components.estados.BannerError
-import com.example.appjuntavecinos.ui.components.tarjetas.BloqueConFoto
 import com.example.appjuntavecinos.ui.components.botones.BotonJunta
 import com.example.appjuntavecinos.ui.components.botones.BotonTexto
+import com.example.appjuntavecinos.ui.components.estados.BannerError
 import com.example.appjuntavecinos.ui.components.estados.EsqueletoDetalle
 import com.example.appjuntavecinos.ui.components.estados.EstadoDeError
+import com.example.appjuntavecinos.ui.components.estados.FranjaAviso
+import com.example.appjuntavecinos.ui.components.imagenes.fotoDeSala
+import com.example.appjuntavecinos.ui.components.tarjetas.BloqueConFoto
 import com.example.appjuntavecinos.ui.components.tarjetas.EtiquetaEstado
 import com.example.appjuntavecinos.ui.components.tarjetas.FilaDato
-import com.example.appjuntavecinos.ui.components.estados.FranjaAviso
 import com.example.appjuntavecinos.ui.components.tarjetas.TarjetaBlanca
-import com.example.appjuntavecinos.ui.components.imagenes.fotoDeSala
-import com.example.appjuntavecinos.utils.fechaParaMostrar
+import com.example.appjuntavecinos.utils.formato.fechaParaMostrar
 import com.example.appjuntavecinos.viewmodel.MisReservasViewModel
 
 @Composable

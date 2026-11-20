@@ -1,11 +1,11 @@
 package com.example.appjuntavecinos
 
 import com.example.appjuntavecinos.data.model.ReservaEntity
-import com.example.appjuntavecinos.utils.EstadoPuerta
-import com.example.appjuntavecinos.utils.MotivoPuerta
-import com.example.appjuntavecinos.utils.armarContenidoQr
-import com.example.appjuntavecinos.utils.ResultadoPuerta
-import com.example.appjuntavecinos.utils.evaluarPuerta
+import com.example.appjuntavecinos.utils.puerta.EstadoPuerta
+import com.example.appjuntavecinos.utils.puerta.MotivoPuerta
+import com.example.appjuntavecinos.utils.puerta.ResultadoPuerta
+import com.example.appjuntavecinos.utils.puerta.armarContenidoQr
+import com.example.appjuntavecinos.utils.puerta.evaluarPuerta
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 

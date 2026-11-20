@@ -53,12 +53,12 @@ import androidx.lifecycle.LifecycleOwner
 import com.example.appjuntavecinos.R
 import com.example.appjuntavecinos.ui.components.botones.BotonTexto
 import com.example.appjuntavecinos.ui.components.estados.EstadoCompleto
-import com.example.appjuntavecinos.ui.components.imagenes.IconoDeError
 import com.example.appjuntavecinos.ui.components.estados.IlustracionDeKit
+import com.example.appjuntavecinos.ui.components.imagenes.IconoDeError
 import com.example.appjuntavecinos.ui.components.imagenes.IndicadorDeCarga
-import com.example.appjuntavecinos.ui.components.LectorQrFrontal
 import com.example.appjuntavecinos.ui.components.imagenes.MarcoDeLecturaQr
-import com.example.appjuntavecinos.ui.components.ResultadoDePuerta
+import com.example.appjuntavecinos.ui.components.puerta.LectorQrFrontal
+import com.example.appjuntavecinos.ui.components.puerta.ResultadoDePuerta
 import com.example.appjuntavecinos.ui.components.tarjetas.sacudirSiHayError
 import com.example.appjuntavecinos.viewmodel.PuertaViewModel
 import kotlinx.coroutines.delay

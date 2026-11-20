@@ -9,13 +9,14 @@ import com.example.appjuntavecinos.data.remote.SesionToken
 import com.example.appjuntavecinos.data.remote.mensajeDeError
 import com.example.appjuntavecinos.data.repository.JuntaRepository
 import com.example.appjuntavecinos.data.repository.PuertaPreferencias
-import com.example.appjuntavecinos.utils.EstadoPuerta
-import com.example.appjuntavecinos.utils.MotivoPuerta
-import com.example.appjuntavecinos.utils.ResultadoPuerta
-import com.example.appjuntavecinos.utils.evaluarPuerta
-import com.example.appjuntavecinos.utils.fechaDeHoy
-import com.example.appjuntavecinos.utils.hashClave
-import com.example.appjuntavecinos.utils.horaActual
+import com.example.appjuntavecinos.utils.formato.fechaDeHoy
+import com.example.appjuntavecinos.utils.formato.horaActual
+import com.example.appjuntavecinos.utils.puerta.EstadoPuerta
+import com.example.appjuntavecinos.utils.puerta.MotivoPuerta
+import com.example.appjuntavecinos.utils.puerta.ResultadoPuerta
+import com.example.appjuntavecinos.utils.puerta.evaluarPuerta
+import com.example.appjuntavecinos.utils.validacion.hashClave
+import java.io.IOException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -23,7 +24,6 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import java.io.IOException
 
 class PuertaViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -49,7 +49,7 @@ class PuertaViewModel(application: Application) : AndroidViewModel(application) 
     private val _errorActivacion = MutableStateFlow<String?>(null)
     val errorActivacion: StateFlow<String?> = _errorActivacion.asStateFlow()
 
-    // mientras se está validando un QR. El lector de la cámara puede entregar el
+    // Está en true mientras se valida un QR. El lector de la cámara puede entregar el
     // mismo QR varias veces seguidas, y así solo se atiende la primera.
     private var procesando = false
 

@@ -1,6 +1,6 @@
 package com.example.appjuntavecinos
 
-import com.example.appjuntavecinos.utils.nombreDelCargo
+import com.example.appjuntavecinos.utils.formato.nombreDelCargo
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 

@@ -1,10 +1,10 @@
 package com.example.appjuntavecinos
 
-import com.example.appjuntavecinos.utils.opacidadCuadritoCargando
+import com.example.appjuntavecinos.utils.interfaz.opacidadCuadritoCargando
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.floats.plusOrMinus
-import io.kotest.matchers.shouldBe
 import io.kotest.matchers.floats.shouldBeBetween
+import io.kotest.matchers.shouldBe
 
 class CargandoUtilsTest : StringSpec({
     "antes de su inicio, el cuadrito está apagado" {

@@ -2,8 +2,8 @@ package com.example.appjuntavecinos
 
 import com.example.appjuntavecinos.data.model.BloqueDto
 import com.example.appjuntavecinos.data.model.ReservaEntity
-import com.example.appjuntavecinos.utils.BloqueHorario
-import com.example.appjuntavecinos.utils.calcularBloques
+import com.example.appjuntavecinos.utils.reservas.BloqueHorario
+import com.example.appjuntavecinos.utils.reservas.calcularBloques
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 

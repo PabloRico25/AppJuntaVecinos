@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.estructura
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement

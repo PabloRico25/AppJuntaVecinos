@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.utils
+package com.example.appjuntavecinos.utils.validacion
 
 // Un correo tiene la forma nombre@dominio.extensión. Está en utils/ y no en el ViewModel para poder
 // probarlo sin Android.

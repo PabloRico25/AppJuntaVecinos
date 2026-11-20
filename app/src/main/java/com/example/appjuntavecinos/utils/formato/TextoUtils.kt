@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.utils
+package com.example.appjuntavecinos.utils.formato
 
 // Los mensajes de error del servidor y de la app vienen en una sola frase, a veces con dos partes
 // ("No se pudo conectar con el servidor. Revisa que esté encendido"). Los estados completos las muestran

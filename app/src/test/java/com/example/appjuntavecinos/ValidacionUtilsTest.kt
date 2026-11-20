@@ -1,6 +1,6 @@
 package com.example.appjuntavecinos
 
-import com.example.appjuntavecinos.utils.correoEsValido
+import com.example.appjuntavecinos.utils.validacion.correoEsValido
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 

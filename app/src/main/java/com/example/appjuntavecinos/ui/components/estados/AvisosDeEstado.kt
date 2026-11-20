@@ -45,8 +45,8 @@ import androidx.compose.ui.unit.sp
 import com.example.appjuntavecinos.R
 import com.example.appjuntavecinos.ui.components.botones.BotonJunta
 import com.example.appjuntavecinos.ui.theme.JuntaTheme
-import com.example.appjuntavecinos.utils.DURACION_NORMAL_MS
-import com.example.appjuntavecinos.utils.desplazamientoSacudida
+import com.example.appjuntavecinos.utils.interfaz.DURACION_NORMAL_MS
+import com.example.appjuntavecinos.utils.interfaz.desplazamientoSacudida
 
 // Las cuatro piezas que comunican lo que pasa con el servidor. Los textos cambian según el caso;
 // el aspecto es siempre el mismo (kit de diseño, entrega de estados con servidor).

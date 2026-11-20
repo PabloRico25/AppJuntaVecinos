@@ -2,8 +2,8 @@ package com.example.appjuntavecinos.data.remote
 
 import com.example.appjuntavecinos.data.model.ErrorApi
 import com.google.gson.Gson
-import retrofit2.HttpException
 import java.io.IOException
+import retrofit2.HttpException
 
 // No visto en clase: convierte lo que falla en un mensaje para mostrar en pantalla.
 // Si el servidor respondió con un error (401, 409...), su "message" ya viene escrito para el usuario.

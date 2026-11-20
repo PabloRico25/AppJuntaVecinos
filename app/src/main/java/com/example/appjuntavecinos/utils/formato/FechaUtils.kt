@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.utils
+package com.example.appjuntavecinos.utils.formato
 
 import java.text.SimpleDateFormat
 import java.util.Calendar

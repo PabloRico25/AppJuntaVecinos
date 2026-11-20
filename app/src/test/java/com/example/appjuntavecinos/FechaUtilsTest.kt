@@ -1,7 +1,7 @@
 package com.example.appjuntavecinos
 
-import com.example.appjuntavecinos.utils.fechaParaMostrar
-import com.example.appjuntavecinos.utils.sumarMeses
+import com.example.appjuntavecinos.utils.formato.fechaParaMostrar
+import com.example.appjuntavecinos.utils.formato.sumarMeses
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 

@@ -11,11 +11,11 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import com.example.appjuntavecinos.ui.components.estados.animacionesActivas
-import com.example.appjuntavecinos.utils.CurvaJunta
-import com.example.appjuntavecinos.utils.DURACION_NORMAL_MS
-import com.example.appjuntavecinos.utils.debeAparecerEscalonado
-import com.example.appjuntavecinos.utils.desplazamientoSacudida
-import com.example.appjuntavecinos.utils.retrasoEscalonado
+import com.example.appjuntavecinos.utils.interfaz.CurvaJunta
+import com.example.appjuntavecinos.utils.interfaz.DURACION_NORMAL_MS
+import com.example.appjuntavecinos.utils.interfaz.debeAparecerEscalonado
+import com.example.appjuntavecinos.utils.interfaz.desplazamientoSacudida
+import com.example.appjuntavecinos.utils.interfaz.retrasoEscalonado
 import kotlinx.coroutines.delay
 
 // La tarjeta aparece subiendo 12 dp con un fundido, y cada una un poco después que la anterior.

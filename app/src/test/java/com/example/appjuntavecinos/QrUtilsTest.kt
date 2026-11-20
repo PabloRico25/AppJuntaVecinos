@@ -1,14 +1,14 @@
 package com.example.appjuntavecinos
 
 import com.example.appjuntavecinos.data.model.ReservaEntity
-import com.example.appjuntavecinos.utils.EstadoIngreso
-import com.example.appjuntavecinos.utils.armarCodigoCorto
-import com.example.appjuntavecinos.utils.armarContenidoQr
-import com.example.appjuntavecinos.utils.codigoCortoEsValido
-import com.example.appjuntavecinos.utils.evaluarIngreso
-import com.example.appjuntavecinos.utils.leerCodigoCorto
-import com.example.appjuntavecinos.utils.leerContenidoQr
-import com.example.appjuntavecinos.utils.ventanaIngreso
+import com.example.appjuntavecinos.utils.puerta.EstadoIngreso
+import com.example.appjuntavecinos.utils.puerta.armarCodigoCorto
+import com.example.appjuntavecinos.utils.puerta.armarContenidoQr
+import com.example.appjuntavecinos.utils.puerta.codigoCortoEsValido
+import com.example.appjuntavecinos.utils.puerta.evaluarIngreso
+import com.example.appjuntavecinos.utils.puerta.leerCodigoCorto
+import com.example.appjuntavecinos.utils.puerta.leerContenidoQr
+import com.example.appjuntavecinos.utils.puerta.ventanaIngreso
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull

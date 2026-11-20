@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.utils
+package com.example.appjuntavecinos.utils.finanzas
 
 import android.content.Context
 import android.net.Uri

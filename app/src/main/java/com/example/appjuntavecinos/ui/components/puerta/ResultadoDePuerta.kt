@@ -1,4 +1,4 @@
-package com.example.appjuntavecinos.ui.components
+package com.example.appjuntavecinos.ui.components.puerta
 
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
@@ -36,13 +36,13 @@ import androidx.compose.ui.unit.sp
 import com.example.appjuntavecinos.R
 import com.example.appjuntavecinos.ui.components.estados.animacionesActivas
 import com.example.appjuntavecinos.ui.theme.JuntaTheme
-import com.example.appjuntavecinos.utils.CurvaJunta
-import com.example.appjuntavecinos.utils.DURACION_ENFASIS_MS
-import com.example.appjuntavecinos.utils.EstadoPuerta
-import com.example.appjuntavecinos.utils.MotivoPuerta
-import com.example.appjuntavecinos.utils.ResultadoPuerta
-import com.example.appjuntavecinos.utils.desplazamientoSacudida
-import com.example.appjuntavecinos.utils.escalaPop
+import com.example.appjuntavecinos.utils.interfaz.CurvaJunta
+import com.example.appjuntavecinos.utils.interfaz.DURACION_ENFASIS_MS
+import com.example.appjuntavecinos.utils.interfaz.desplazamientoSacudida
+import com.example.appjuntavecinos.utils.interfaz.escalaPop
+import com.example.appjuntavecinos.utils.puerta.EstadoPuerta
+import com.example.appjuntavecinos.utils.puerta.MotivoPuerta
+import com.example.appjuntavecinos.utils.puerta.ResultadoPuerta
 
 // Lo que muestra la puerta después de leer un código: pantalla completa, verde si abre y roja si no. Se lee desde
 // lejos, por eso el estado no va solo en el color: lleva un ícono según el motivo y el texto. Tocarla la cierra.

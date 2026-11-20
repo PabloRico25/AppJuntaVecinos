@@ -1,5 +1,6 @@
 package com.example.appjuntavecinos.ui.components.imagenes
 
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -30,14 +31,13 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.animation.core.Animatable
 import com.example.appjuntavecinos.ui.components.estados.animacionesActivas
-import com.example.appjuntavecinos.utils.DURACION_SOLICITUD_MS
-import com.example.appjuntavecinos.utils.barridoQr
-import com.example.appjuntavecinos.utils.estadoSinConexion
-import com.example.appjuntavecinos.utils.estadoSolicitudEnviada
-import com.example.appjuntavecinos.utils.opacidadCuadritoCargando
-import com.example.appjuntavecinos.utils.parpadeoQr
+import com.example.appjuntavecinos.utils.interfaz.DURACION_SOLICITUD_MS
+import com.example.appjuntavecinos.utils.interfaz.barridoQr
+import com.example.appjuntavecinos.utils.interfaz.estadoSinConexion
+import com.example.appjuntavecinos.utils.interfaz.estadoSolicitudEnviada
+import com.example.appjuntavecinos.utils.interfaz.opacidadCuadritoCargando
+import com.example.appjuntavecinos.utils.interfaz.parpadeoQr
 
 // Canvas se vio en el ejemplo MiApp - Estado. No visto en clase: PathParser, que convierte un trazo escrito como texto (el del SVG) en una figura.
 // Dos ilustraciones del kit de diseño (sin_conexion y solicitud_enviada) dibujadas con Canvas, sin librerías

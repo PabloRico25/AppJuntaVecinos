@@ -1,7 +1,7 @@
 package com.example.appjuntavecinos
 
-import com.example.appjuntavecinos.utils.barridoQr
-import com.example.appjuntavecinos.utils.parpadeoQr
+import com.example.appjuntavecinos.utils.interfaz.barridoQr
+import com.example.appjuntavecinos.utils.interfaz.parpadeoQr
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.floats.plusOrMinus
 import io.kotest.matchers.floats.shouldBeBetween

@@ -3,11 +3,11 @@ package com.example.appjuntavecinos
 import com.example.appjuntavecinos.data.remote.mensajeDeError
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
+import java.io.IOException
 import okhttp3.MediaType.Companion.toMediaType
 import okhttp3.ResponseBody.Companion.toResponseBody
 import retrofit2.HttpException
 import retrofit2.Response
-import java.io.IOException
 
 class ErroresApiTest : StringSpec({
 

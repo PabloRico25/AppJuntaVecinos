@@ -1,7 +1,7 @@
 package com.example.appjuntavecinos
 
 import com.example.appjuntavecinos.data.model.PagoEntity
-import com.example.appjuntavecinos.utils.calcularResumen
+import com.example.appjuntavecinos.utils.finanzas.calcularResumen
 import io.kotest.core.spec.style.StringSpec
 import io.kotest.matchers.shouldBe
 

@@ -11,14 +11,14 @@ import com.example.appjuntavecinos.data.model.UsuarioEntity
 
 @Database(entities = [UsuarioEntity::class, DependenciaComunitariaEntity::class, ReservaEntity::class,
     PagoEntity::class], version = 4, exportSchema = false)
-abstract class AppDatabase:RoomDatabase(){
-    abstract fun usuarioDao():UsuarioDao
+abstract class AppDatabase : RoomDatabase() {
+    abstract fun usuarioDao(): UsuarioDao
 
-    abstract fun dependenciaDao():DependenciaDao
+    abstract fun dependenciaDao(): DependenciaDao
 
-    abstract fun reservaDao():ReservaDao
+    abstract fun reservaDao(): ReservaDao
 
-    abstract fun pagoDao():PagoDao
+    abstract fun pagoDao(): PagoDao
 
     companion object {
         @Volatile // hace que todos los hilos vean el valor más reciente.

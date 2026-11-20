@@ -21,11 +21,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.appjuntavecinos.ui.components.imagenes.IndicadorDeCarga
-import com.example.appjuntavecinos.utils.armarCodigoCorto
-import com.example.appjuntavecinos.utils.armarContenidoQr
-import com.example.appjuntavecinos.utils.fechaParaMostrar
-import com.example.appjuntavecinos.utils.generarQr
-import com.example.appjuntavecinos.utils.ventanaIngreso
+import com.example.appjuntavecinos.utils.formato.fechaParaMostrar
+import com.example.appjuntavecinos.utils.puerta.armarCodigoCorto
+import com.example.appjuntavecinos.utils.puerta.armarContenidoQr
+import com.example.appjuntavecinos.utils.puerta.generarQr
+import com.example.appjuntavecinos.utils.puerta.ventanaIngreso
 import com.example.appjuntavecinos.viewmodel.MisReservasViewModel
 
 @Composable
