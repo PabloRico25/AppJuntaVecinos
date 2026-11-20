@@ -15,4 +15,5 @@ object Rutas {
     const val ESCANEAR = "escanear"
     const val SESION_VENCIDA = "sesion_vencida"
     const val SOLICITUD_ENVIADA = "solicitud_enviada"
+    const val MOVIMIENTOS = "movimientos"
 }

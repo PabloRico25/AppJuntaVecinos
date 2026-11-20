@@ -7,9 +7,9 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInHorizontally
 import androidx.compose.animation.slideOutHorizontally
-import com.example.appjuntavecinos.utils.CurvaJunta
-import com.example.appjuntavecinos.utils.DURACION_ENFASIS_MS
-import com.example.appjuntavecinos.utils.DURACION_NORMAL_MS
+import com.example.appjuntavecinos.utils.interfaz.CurvaJunta
+import com.example.appjuntavecinos.utils.interfaz.DURACION_ENFASIS_MS
+import com.example.appjuntavecinos.utils.interfaz.DURACION_NORMAL_MS
 
 // Cómo se mueve la app al cambiar de pantalla (kit de diseño, MOVIMIENTO.md):
 //  - PROFUNDA: ir a una pantalla más adentro (lista, detalle, ticket): entra desde la derecha con un fundido
@@ -18,7 +18,9 @@ import com.example.appjuntavecinos.utils.DURACION_NORMAL_MS
 //  - FUNDIDO_LARGO: entrar o salir de pantallas aparte (login, sesión vencida, solicitud enviada): fundido lento.
 enum class TipoTransicion { PROFUNDA, PESTANAS, FUNDIDO_LARGO }
 
-private val RUTAS_INTERNAS = setOf(Rutas.NUEVA_RESERVA, Rutas.DETALLE_RESERVA, Rutas.TICKET_QR, Rutas.REGISTRAR_PAGO)
+private val RUTAS_INTERNAS = setOf(
+    Rutas.NUEVA_RESERVA, Rutas.DETALLE_RESERVA, Rutas.TICKET_QR, Rutas.REGISTRAR_PAGO, Rutas.MOVIMIENTOS
+)
 private val RUTAS_APARTE = setOf(Rutas.LOGIN, Rutas.SESION_VENCIDA, Rutas.SOLICITUD_ENVIADA)
 
 // Al avanzar manda la pantalla de destino: si es interna, se "entra" a ella

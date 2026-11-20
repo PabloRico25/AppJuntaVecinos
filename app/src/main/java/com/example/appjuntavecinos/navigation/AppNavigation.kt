@@ -1,12 +1,20 @@
 package com.example.appjuntavecinos.navigation
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.DateRange
+import androidx.compose.material.icons.filled.Notifications
+import androidx.compose.material3.Badge
+import androidx.compose.material3.BadgedBox
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -27,6 +35,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
@@ -39,14 +48,15 @@ import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.appjuntavecinos.data.remote.EventosSesion
-import com.example.appjuntavecinos.ui.components.CabeceraSesion
-import com.example.appjuntavecinos.ui.components.ContenidoCentrado
 import com.example.appjuntavecinos.ui.components.estados.animacionesActivas
+import com.example.appjuntavecinos.ui.components.estructura.CabeceraSesion
+import com.example.appjuntavecinos.ui.components.estructura.ContenidoCentrado
 import com.example.appjuntavecinos.ui.screens.DetalleReservaScreen
 import com.example.appjuntavecinos.ui.screens.DisponibilidadScreen
 import com.example.appjuntavecinos.ui.screens.EscanearScreen
 import com.example.appjuntavecinos.ui.screens.LoginScreen
 import com.example.appjuntavecinos.ui.screens.MisReservasScreen
+import com.example.appjuntavecinos.ui.screens.MovimientosScreen
 import com.example.appjuntavecinos.ui.screens.NuevaReservaScreen
 import com.example.appjuntavecinos.ui.screens.PagosScreen
 import com.example.appjuntavecinos.ui.screens.PuertaScreen
@@ -56,9 +66,15 @@ import com.example.appjuntavecinos.ui.screens.ResumenScreen
 import com.example.appjuntavecinos.ui.screens.SesionVencidaScreen
 import com.example.appjuntavecinos.ui.screens.SolicitudEnviadaScreen
 import com.example.appjuntavecinos.ui.screens.TicketQrScreen
-import com.example.appjuntavecinos.utils.nombreDelCargo
+import com.example.appjuntavecinos.utils.formato.nombreDelCargo
+import com.example.appjuntavecinos.utils.notificaciones.INTERVALO_AVISOS_MS
+import com.example.appjuntavecinos.utils.notificaciones.crearCanalDeAvisos
+import com.example.appjuntavecinos.utils.notificaciones.mostrarAviso
+import com.example.appjuntavecinos.utils.notificaciones.puedeNotificar
+import com.example.appjuntavecinos.viewmodel.AvisosViewModel
 import com.example.appjuntavecinos.viewmodel.LoginViewModel
 import com.example.appjuntavecinos.viewmodel.PuertaViewModel
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -71,6 +87,11 @@ fun AppNavigation() {
     val puertaViewModel: PuertaViewModel = viewModel()
     val modoPuerta by puertaViewModel.modoPuerta.collectAsState()
     val sesion by loginViewModel.sesion.collectAsState()
+    val avisosViewModel: AvisosViewModel = viewModel()
+    val movimientosNoVistos by avisosViewModel.noVistos.collectAsState()
+    val contexto = LocalContext.current
+    // Si el usuario no da el permiso, la app sigue igual, solo que sin notificaciones
+    val pedirPermisoAvisos = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { }
     val destinos = if (sesion?.rol == "DIRECTIVA") destinosDirectiva else destinosVecino
     var menuAbierto by remember { mutableStateOf(false) }
     val avisos = remember { SnackbarHostState() }
@@ -101,12 +122,29 @@ fun AppNavigation() {
         }
     }
 
+    // Notificaciones: con una sesión de persona abierta (no en modo puerta), cada 10 segundos se piden al servidor
+    // las reservas y el historial de pagos, y se avisa lo que cambió. Al cambiar de sesión se vuelve a empezar.
+    LaunchedEffect(sesion?.id, modoPuerta) {
+        val usuario = sesion ?: return@LaunchedEffect
+        if (modoPuerta == true) return@LaunchedEffect
+        if (!puedeNotificar(contexto) && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+            pedirPermisoAvisos.launch(Manifest.permission.POST_NOTIFICATIONS)
+        }
+        crearCanalDeAvisos(contexto)
+        avisosViewModel.reiniciar()
+        while (true) {
+            avisosViewModel.revisar(usuario.rol, usuario.id).forEach { mostrarAviso(contexto, it) }
+            delay(INTERVALO_AVISOS_MS)
+        }
+    }
+
     // Pantallas que se abren encima de otra: llevan flecha para volver.
     val rutasInternas = listOf(
         Rutas.NUEVA_RESERVA,
         Rutas.DETALLE_RESERVA,
         Rutas.TICKET_QR,
-        Rutas.REGISTRAR_PAGO
+        Rutas.REGISTRAR_PAGO,
+        Rutas.MOVIMIENTOS
     )
     // La Disponibilidad solo es interna para la directiva; para el vecino es una pestaña.
     val esPantallaInterna = rutaActual in rutasInternas ||
@@ -187,7 +225,6 @@ fun AppNavigation() {
             }
             composable(Rutas.NUEVA_RESERVA) {
                 NuevaReservaScreen(
-                    vecinoId = sesion?.id ?: 0,
                     onReservaCreada = {
                         navController.navigate(Rutas.SOLICITUD_ENVIADA) {
                             popUpTo(Rutas.NUEVA_RESERVA) { inclusive = true }
@@ -215,7 +252,6 @@ fun AppNavigation() {
             }
             composable(Rutas.RESERVAS) {
                 ReservasDirectivaScreen(
-                    gestionadaPorId = sesion?.id ?: 0,
                     puedeConfirmar = loginViewModel.puedeConfirmarReservas(),
                     onAviso = { mensaje ->
                         scope.launch { avisos.showSnackbar(mensaje) }
@@ -225,11 +261,17 @@ fun AppNavigation() {
             composable(Rutas.PAGOS) {
                 PagosScreen(
                     puedeRegistrar = loginViewModel.puedeRegistrarPagos(),
-                    onRegistrarPago = { navController.navigate(Rutas.REGISTRAR_PAGO) }
+                    onRegistrarPago = { navController.navigate(Rutas.REGISTRAR_PAGO) },
+                    onAviso = { mensaje ->
+                        scope.launch { avisos.showSnackbar(mensaje) }
+                    }
                 )
             }
             composable(Rutas.ESCANEAR) {
                 EscanearScreen()
+            }
+            composable(Rutas.MOVIMIENTOS) {
+                MovimientosScreen(avisosViewModel)
             }
             composable(Rutas.RESUMEN) {
                 ResumenScreen(titulo = "Resumen")
@@ -244,7 +286,6 @@ fun AppNavigation() {
             }
             composable(Rutas.REGISTRAR_PAGO) {
                 RegistrarPagoScreen(
-                    registradoPorId = sesion?.id ?: 0,
                     puedeRegistrar = loginViewModel.puedeRegistrarPagos(),
                     onPagoRegistrado = {
                         navController.popBackStack()
@@ -284,20 +325,33 @@ fun AppNavigation() {
             Column(modifier = Modifier.fillMaxSize()) {
                 TopAppBar(
                     title = {},
-                    // Flecha para volver, solo en las pantallas internas.
                     navigationIcon = {
-                        if (esPantallaInterna) {
-                            IconButton(onClick = { navController.popBackStack() }) {
-                                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
+                        // A la izquierda: la flecha para volver (solo en pantallas internas), la campana y el
+                        // calendario de la directiva. A la derecha queda solo la cuenta.
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (esPantallaInterna) {
+                                IconButton(onClick = { navController.popBackStack() }) {
+                                    Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Volver")
+                                }
+                            }
+                            // La campana: movimientos de la Tesorería. El número son los que llegaron sin verse (BadgedBox, no visto en clase).
+                            IconButton(onClick = {
+                                navController.navigate(Rutas.MOVIMIENTOS) { launchSingleTop = true }
+                            }) {
+                                BadgedBox(badge = {
+                                    if (movimientosNoVistos > 0) Badge { Text("$movimientosNoVistos") }
+                                }) {
+                                    Icon(Icons.Filled.Notifications, contentDescription = "Movimientos de la Tesorería")
+                                }
+                            }
+                            if (sesion?.rol == "DIRECTIVA" && rutaActual == Rutas.RESERVAS) {
+                                IconButton(onClick = { navController.navigate(Rutas.DISPONIBILIDAD) }) {
+                                    Icon(Icons.Filled.DateRange, contentDescription = "Ver disponibilidad")
+                                }
                             }
                         }
                     },
                     actions = {
-                        if (sesion?.rol == "DIRECTIVA" && rutaActual == Rutas.RESERVAS) {
-                            IconButton(onClick = { navController.navigate(Rutas.DISPONIBILIDAD) }) {
-                                Icon(Icons.Filled.DateRange, contentDescription = "Ver disponibilidad")
-                            }
-                        }
                         Box(modifier = Modifier.padding(end = 8.dp)) {
                             CabeceraSesion(
                                 nombre = sesion?.nombre ?: "",
