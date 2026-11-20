@@ -3,6 +3,8 @@ package com.example.appjuntavecinos
 import android.app.Application
 import com.example.appjuntavecinos.data.model.BloqueDto
 import com.example.appjuntavecinos.data.model.DependenciaComunitariaEntity
+import com.example.appjuntavecinos.data.model.Feriado
+import com.example.appjuntavecinos.data.repository.FeriadoRepository
 import com.example.appjuntavecinos.data.repository.JuntaRepository
 import com.example.appjuntavecinos.viewmodel.DisponibilidadViewModel
 import io.kotest.core.spec.style.StringSpec
@@ -11,12 +13,12 @@ import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
 import io.mockk.coVerify
 import io.mockk.mockk
+import java.io.IOException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
-import java.io.IOException
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class DisponibilidadViewModelTest : StringSpec({
@@ -27,7 +29,15 @@ class DisponibilidadViewModelTest : StringSpec({
     val salon = DependenciaComunitariaEntity(id = 1, nombre = "Salón Principal")
     val sala = DependenciaComunitariaEntity(id = 2, nombre = "Sala Multiuso")
 
-    fun crear(repo: JuntaRepository) = DisponibilidadViewModel(mockk<Application>(relaxed = true), repo)
+    // Por defecto la API de feriados responde que el día es normal
+    fun sinFeriado(): FeriadoRepository {
+        val feriados = mockk<FeriadoRepository>()
+        coEvery { feriados.feriadoDe(any()) } returns null
+        return feriados
+    }
+
+    fun crear(repo: JuntaRepository, feriados: FeriadoRepository = sinFeriado()) =
+        DisponibilidadViewModel(mockk<Application>(relaxed = true), repo, feriados)
 
     fun repositorioConSalas(): JuntaRepository {
         val repo = mockk<JuntaRepository>()
@@ -113,5 +123,40 @@ class DisponibilidadViewModelTest : StringSpec({
         vm.errorSalas.value.shouldBeNull()
         vm.dependenciaId.value shouldBe 1
         vm.bloques.value.map { it.tipo } shouldBe listOf("LIBRE")
+    }
+
+    "si el día elegido es feriado se muestra su nombre" {
+        val feriados = sinFeriado()
+        coEvery { feriados.feriadoDe("2026-12-08") } returns Feriado("2026-12-08", "Inmaculada Concepción")
+        val vm = crear(repositorioConSalas(), feriados)
+
+        vm.onFechaChange(1796688000000L) // 2026-12-08 en UTC
+
+        vm.fecha.value shouldBe "2026-12-08"
+        vm.feriado.value shouldBe "Inmaculada Concepción"
+        vm.errorFeriado.value.shouldBeNull()
+    }
+
+    "si la API de feriados falla se avisa, pero los bloques del servidor siguen" {
+        val feriados = mockk<FeriadoRepository>()
+        coEvery { feriados.feriadoDe(any()) } throws IOException("sin red")
+
+        val vm = crear(repositorioConSalas(), feriados)
+
+        vm.errorFeriado.value shouldBe "No se pudieron consultar los feriados"
+        vm.feriado.value.shouldBeNull()
+        vm.bloques.value.map { it.tipo } shouldBe listOf("LIBRE")
+        vm.error.value.shouldBeNull()
+    }
+
+    "reintentar los feriados limpia el aviso cuando la API vuelve a responder" {
+        val feriados = mockk<FeriadoRepository>()
+        coEvery { feriados.feriadoDe(any()) } throws IOException("sin red") andThen null
+        val vm = crear(repositorioConSalas(), feriados)
+        vm.errorFeriado.value shouldBe "No se pudieron consultar los feriados"
+
+        vm.consultarFeriado()
+
+        vm.errorFeriado.value.shouldBeNull()
     }
 })

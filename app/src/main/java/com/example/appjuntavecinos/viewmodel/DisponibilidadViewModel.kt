@@ -6,11 +6,12 @@ import androidx.lifecycle.viewModelScope
 import com.example.appjuntavecinos.data.model.DependenciaComunitariaEntity
 import com.example.appjuntavecinos.data.model.UsuarioEntity
 import com.example.appjuntavecinos.data.remote.mensajeDeError
+import com.example.appjuntavecinos.data.repository.FeriadoRepository
 import com.example.appjuntavecinos.data.repository.JuntaRepository
-import com.example.appjuntavecinos.utils.BloqueHorario
-import com.example.appjuntavecinos.utils.calcularBloques
-import com.example.appjuntavecinos.utils.fechaDeHoy
-import com.example.appjuntavecinos.utils.fechaDesdeMillis
+import com.example.appjuntavecinos.utils.formato.fechaDeHoy
+import com.example.appjuntavecinos.utils.formato.fechaDesdeMillis
+import com.example.appjuntavecinos.utils.reservas.BloqueHorario
+import com.example.appjuntavecinos.utils.reservas.calcularBloques
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.ensureActive
@@ -21,10 +22,11 @@ import kotlinx.coroutines.launch
 
 class DisponibilidadViewModel(
     application: Application,
-    private val repositorio: JuntaRepository
+    private val repositorio: JuntaRepository,
+    private val feriados: FeriadoRepository
 ) : AndroidViewModel(application) {
 
-    constructor(application: Application) : this(application, JuntaRepository(application))
+    constructor(application: Application) : this(application, JuntaRepository(application), FeriadoRepository())
 
     private val _dependencias = MutableStateFlow<List<DependenciaComunitariaEntity>>(emptyList())
     val dependencias: StateFlow<List<DependenciaComunitariaEntity>> = _dependencias.asStateFlow()
@@ -53,11 +55,21 @@ class DisponibilidadViewModel(
     private val _errorSalas = MutableStateFlow<String?>(null)
     val errorSalas: StateFlow<String?> = _errorSalas.asStateFlow()
 
+    // El nombre del feriado del día elegido (API externa), o null si es un día normal
+    private val _feriado = MutableStateFlow<String?>(null)
+    val feriado: StateFlow<String?> = _feriado.asStateFlow()
+
+    // Si la API de feriados no responde, se avisa aparte: los bloques del servidor siguen funcionando
+    private val _errorFeriado = MutableStateFlow<String?>(null)
+    val errorFeriado: StateFlow<String?> = _errorFeriado.asStateFlow()
+
     // La carga de bloques que está en curso; si el usuario cambia de sala o de fecha, se cancela
     private var cargaEnCurso: Job? = null
+    private var consultaFeriado: Job? = null
 
     init {
         cargarSalas()
+        consultarFeriado()
     }
 
     private fun cargarSalas() {
@@ -97,6 +109,23 @@ class DisponibilidadViewModel(
         if (millis == null) return
         _fecha.value = fechaDesdeMillis(millis)
         cargarBloques()
+        consultarFeriado()
+    }
+
+    // Consulta la API externa de feriados para la fecha elegida
+    fun consultarFeriado() {
+        val fecha = _fecha.value
+        consultaFeriado?.cancel()
+        consultaFeriado = viewModelScope.launch {
+            _errorFeriado.value = null
+            try {
+                _feriado.value = feriados.feriadoDe(fecha)?.localName
+            } catch (e: Exception) {
+                currentCoroutineContext().ensureActive()
+                _feriado.value = null
+                _errorFeriado.value = "No se pudieron consultar los feriados"
+            }
+        }
     }
 
     // Pide al servidor los bloques ocupados de la sala y el día elegidos y arma los tramos libres

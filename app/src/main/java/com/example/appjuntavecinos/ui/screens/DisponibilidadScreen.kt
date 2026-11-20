@@ -1,5 +1,6 @@
 package com.example.appjuntavecinos.ui.screens
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -10,6 +11,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -26,24 +28,26 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.appjuntavecinos.R
-import com.example.appjuntavecinos.ui.components.estados.BannerError
 import com.example.appjuntavecinos.ui.components.botones.BotonContorno
 import com.example.appjuntavecinos.ui.components.botones.BotonTexto
+import com.example.appjuntavecinos.ui.components.botones.FilaCampoYBoton
+import com.example.appjuntavecinos.ui.components.estados.BannerError
 import com.example.appjuntavecinos.ui.components.estados.EsqueletoDisponibilidad
 import com.example.appjuntavecinos.ui.components.estados.EstadoDeError
+import com.example.appjuntavecinos.ui.components.estados.FranjaAviso
+import com.example.appjuntavecinos.ui.components.estructura.MenuDesplegable
 import com.example.appjuntavecinos.ui.components.tarjetas.EtiquetaBloque
-import com.example.appjuntavecinos.ui.components.botones.FilaCampoYBoton
-import com.example.appjuntavecinos.ui.components.MenuDesplegable
 import com.example.appjuntavecinos.ui.components.tarjetas.TarjetaBlanca
 import com.example.appjuntavecinos.ui.components.tarjetas.aparecerEscalonado
-import com.example.appjuntavecinos.utils.HORA_APERTURA
-import com.example.appjuntavecinos.utils.HORA_CIERRE
-import com.example.appjuntavecinos.utils.fechaParaMostrar
+import com.example.appjuntavecinos.utils.formato.fechaParaMostrar
+import com.example.appjuntavecinos.utils.reservas.HORA_APERTURA
+import com.example.appjuntavecinos.utils.reservas.HORA_CIERRE
 import com.example.appjuntavecinos.viewmodel.DisponibilidadViewModel
 
 @Composable
@@ -59,6 +63,8 @@ fun DisponibilidadScreen(
     val cargando by viewModel.cargando.collectAsState()
     val error by viewModel.error.collectAsState()
     val errorSalas by viewModel.errorSalas.collectAsState()
+    val feriado by viewModel.feriado.collectAsState()
+    val errorFeriado by viewModel.errorFeriado.collectAsState()
     var mostrarCalendario by remember { mutableStateOf(false) }
 
     Column(
@@ -103,6 +109,10 @@ fun DisponibilidadScreen(
             Icon(painterResource(R.drawable.ic_reloj), contentDescription = null, modifier = Modifier.size(18.dp))
             Text("Horario de la sede: $HORA_APERTURA a $HORA_CIERRE", fontWeight = FontWeight.Bold)
         }
+
+        // Dato de la API externa de feriados: es solo un aviso, no bloquea la reserva
+        feriado?.let { FranjaFeriado(it) }
+        errorFeriado?.let { FranjaAviso(it, onReintentar = { viewModel.consultarFeriado() }) }
 
         errorSalas?.let {
             BannerError(it)
@@ -165,6 +175,35 @@ fun DisponibilidadScreen(
             }
         ) {
             DatePicker(state = calendario)
+        }
+    }
+}
+
+// Avisa que el día elegido es feriado nacional, con el nombre que entrega la API externa
+@Composable
+private fun FranjaFeriado(nombre: String) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(12.dp))
+            .background(MaterialTheme.colorScheme.primaryContainer)
+            .padding(horizontal = 12.dp, vertical = 10.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Icon(
+            painter = painterResource(R.drawable.ic_nav_calendario),
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.onPrimaryContainer,
+            modifier = Modifier.size(20.dp)
+        )
+        Column {
+            Text("Feriado: $nombre", color = MaterialTheme.colorScheme.onPrimaryContainer, fontWeight = FontWeight.Bold)
+            Text(
+                "Feriado nacional en Chile",
+                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                style = MaterialTheme.typography.bodySmall
+            )
         }
     }
 }
