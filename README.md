@@ -61,7 +61,7 @@ La app sigue el patrón MVVM que se vio en clase (Guía 7 y el documento "Arquit
 | Ticket QR | Vecino | Muestra el QR, la ventana de ingreso y un código corto |
 | Disponibilidad | Vecino y directiva | Bloques horarios libres, confirmados y solicitados por sala y fecha. La directiva ve quién pidió cada uno. Si el día es feriado nacional, lo avisa con su nombre (API externa) |
 | Finanzas | Vecino | Ingresos, gastos, saldo y gastos por categoría del mes elegido, solo lectura |
-| Reservas | Directiva | La Secretaría confirma o rechaza. Al confirmar el servidor revisa de nuevo el choque de horario |
+| Reservas | Directiva | La Secretaría confirma o rechaza. Al confirmar, el servidor revisa de nuevo el choque de horario y rechaza las otras pendientes que se cruzan |
 | Pagos | Directiva | Lista de ingresos y gastos, y aviso de las reservas confirmadas que faltan por pagar. Tesorería puede editar el monto y la descripción de un pago, o eliminarlo, siempre con un motivo |
 | Registrar pago | Tesorería | Formulario para un pago de arriendo o de un consumo básico, con comprobante opcional |
 | Resumen | Directiva | Lo mismo que Finanzas |
@@ -78,6 +78,7 @@ El servidor las aplica y la app las repite para avisar antes de enviar.
 
 - La fecha de una reserva no puede ser pasada. Las horas van de 09:00 a 22:00 y la de fin es posterior a la de inicio.
 - No se puede reservar un horario ocupado por una reserva confirmada de la misma sala. Se revisa al pedirla y otra vez al confirmarla.
+- Varias solicitudes pendientes pueden pedir el mismo horario. Al confirmar una, el servidor rechaza solo las otras pendientes que se cruzan con ella, y a esos vecinos les llega el aviso de rechazo.
 - Solo se cancela una reserva pendiente. Solo la Secretaría confirma o rechaza, y solo las pendientes.
 - Solo la Tesorería registra, edita y elimina pagos. Un pago de arriendo exige una reserva confirmada y cada reserva tiene como máximo uno.
 - El monto es mayor que 0 y tiene hasta 9 dígitos. La fecha del pago no puede ser futura. Un pago es informativo: no procesa transacciones reales.
@@ -93,7 +94,7 @@ La propuesta técnica del docente pide avisos cuando cambia el estado de una res
 |---|---|---|
 | Un vecino pide una reserva | Directiva | "Nueva solicitud de reserva" |
 | Un vecino cancela | Directiva | "Un vecino canceló su reserva" |
-| La Secretaría confirma o rechaza | El vecino | "Tu reserva fue confirmada" o "rechazada" |
+| La Secretaría confirma o rechaza | El vecino | "Tu reserva fue confirmada" o "rechazada". También "rechazada" si se confirmó otra que se cruzaba con la suya |
 | La Tesorería registra el pago de su arriendo | El vecino | "Pago registrado. Tu ticket QR ya está disponible" |
 | La Tesorería registra, edita o elimina cualquier pago | Todos, menos quien lo hizo | "Tesorería editó un pago: Agua, $11.111 → $22.222. Motivo: ..." |
 
