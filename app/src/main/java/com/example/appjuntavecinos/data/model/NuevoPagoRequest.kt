@@ -8,5 +8,7 @@ data class NuevoPagoRequest(
     val monto: Int,
     val fecha: String,
     val comprobanteUri: String? = null,
-    val descripcion: String = ""
+    val descripcion: String = "",
+    // Solo al editar: por qué se corrige. El servidor lo exige y lo deja en el historial.
+    val motivo: String? = null
 )

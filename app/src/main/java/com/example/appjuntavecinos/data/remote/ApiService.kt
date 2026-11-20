@@ -2,6 +2,7 @@ package com.example.appjuntavecinos.data.remote
 
 import com.example.appjuntavecinos.data.model.BloqueDto
 import com.example.appjuntavecinos.data.model.DependenciaComunitariaEntity
+import com.example.appjuntavecinos.data.model.HistorialPago
 import com.example.appjuntavecinos.data.model.IngresoDto
 import com.example.appjuntavecinos.data.model.LoginRequest
 import com.example.appjuntavecinos.data.model.LoginResponse
@@ -10,7 +11,9 @@ import com.example.appjuntavecinos.data.model.NuevoPagoRequest
 import com.example.appjuntavecinos.data.model.PagoEntity
 import com.example.appjuntavecinos.data.model.ReservaEntity
 import com.example.appjuntavecinos.data.model.UsuarioDto
+import retrofit2.Response
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.GET
 import retrofit2.http.POST
 import retrofit2.http.PUT
@@ -18,7 +21,7 @@ import retrofit2.http.Path
 import retrofit2.http.Query
 
 // Cada función es una ruta del gateway (CONTRATO_API.md, en el repositorio del backend). Son suspend, como en el ejemplo del docente.
-// Los métodos POST y PUT no se vieron en clase: la guía 14 pide investigarlos.
+// Los métodos POST, PUT y DELETE no se vieron en clase: la guía 14 pide investigarlos.
 interface ApiService {
 
     @POST("auth/login")
@@ -33,9 +36,6 @@ interface ApiService {
     // El vecino recibe solo las suyas; la directiva, todas. "estado" es opcional.
     @GET("reservas")
     suspend fun obtenerReservas(@Query("estado") estado: String? = null): List<ReservaEntity>
-
-    @GET("reservas/{id}")
-    suspend fun obtenerReserva(@Path("id") id: Int): ReservaEntity
 
     @POST("reservas")
     suspend fun crearReserva(@Body pedido: NuevaReservaRequest): ReservaEntity
@@ -68,4 +68,15 @@ interface ApiService {
 
     @POST("pagos")
     suspend fun registrarPago(@Body pedido: NuevoPagoRequest): PagoEntity
+
+    @PUT("pagos/{id}")
+    suspend fun actualizarPago(@Path("id") id: Int, @Body pedido: NuevoPagoRequest): PagoEntity
+
+    // El servidor responde 204, sin cuerpo: por eso se recibe la respuesta completa y no un objeto.
+    // El motivo va en la dirección (?motivo=...), porque un DELETE no lleva cuerpo.
+    @DELETE("pagos/{id}")
+    suspend fun eliminarPago(@Path("id") id: Int, @Query("motivo") motivo: String): Response<Unit>
+
+    @GET("pagos/historial")
+    suspend fun obtenerHistorialPagos(): List<HistorialPago>
 }

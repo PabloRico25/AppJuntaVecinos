@@ -4,6 +4,7 @@ import android.content.Context
 import androidx.room.withTransaction
 import com.example.appjuntavecinos.data.model.BloqueDto
 import com.example.appjuntavecinos.data.model.DependenciaComunitariaEntity
+import com.example.appjuntavecinos.data.model.HistorialPago
 import com.example.appjuntavecinos.data.model.IngresoDto
 import com.example.appjuntavecinos.data.model.LoginRequest
 import com.example.appjuntavecinos.data.model.NuevaReservaRequest
@@ -16,7 +17,9 @@ import com.example.appjuntavecinos.data.remote.RetrofitInstance
 import com.example.appjuntavecinos.data.remote.SesionToken
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.withContext
+import retrofit2.HttpException
 
 class JuntaRepository(private val db: AppDatabase, private val api: ApiService) {
 
@@ -98,6 +101,11 @@ class JuntaRepository(private val db: AppDatabase, private val api: ApiService) 
         return reservaDao.observarTodas()
     }
 
+    // Lo que hay guardado en Room en este momento: las de todos para la directiva, las propias para un vecino
+    suspend fun reservasGuardadas(): List<ReservaEntity> {
+        return reservaDao.observarTodas().first()
+    }
+
     // Los bloques ocupados de una sala en un día los entrega el servidor, que ve las reservas de todos
     // (un vecino solo tiene las suyas en Room). A un vecino no le llega quién reservó.
     suspend fun obtenerBloquesOcupados(dependenciaId: Int, fecha: String): List<BloqueDto> {
@@ -126,16 +134,16 @@ class JuntaRepository(private val db: AppDatabase, private val api: ApiService) 
         refrescarReservas()
     }
 
-    fun observarPagos():Flow<List<PagoEntity>>{
+    fun observarPagos(): Flow<List<PagoEntity>> {
         return pagoDao.observarTodos()
     }
 
-    suspend fun buscarReserva(id:Int):ReservaEntity?{
+    suspend fun buscarReserva(id: Int): ReservaEntity? {
         return reservaDao.obtenerPorId(id)
     }
 
-    suspend fun reservaPagada(id:Int):Boolean{
-        return pagoDao.contarPagosDeArriendo(id)>0
+    suspend fun reservaPagada(id: Int): Boolean {
+        return pagoDao.contarPagosDeArriendo(id) > 0
     }
 
     // Igual que las reservas: los pagos se piden al servidor y reemplazan lo guardado en Room.
@@ -183,6 +191,29 @@ class JuntaRepository(private val db: AppDatabase, private val api: ApiService) 
             NuevoPagoRequest(reservaId, tipo, categoria, monto, fecha, comprobanteUri, descripcion)
         )
         refrescarPagos()
+    }
+
+    // Corrige el monto y la descripción de un pago, con el motivo que queda en el historial.
+    // Lo demás se envía tal como estaba. Si el servidor lo rechaza (no es Tesorería, falta el motivo...),
+    // lanza el error para mostrar su mensaje.
+    suspend fun actualizarPago(pago: PagoEntity, monto: Int, descripcion: String, motivo: String) {
+        api.actualizarPago(
+            pago.id,
+            NuevoPagoRequest(pago.reservaId, pago.tipo, pago.categoria, monto, pago.fecha, pago.comprobanteUri, descripcion, motivo)
+        )
+        refrescarPagos()
+    }
+
+    // Elimina un pago mal registrado, con el motivo. Si era un arriendo, la reserva vuelve a quedar por cobrar.
+    suspend fun eliminarPago(pago: PagoEntity, motivo: String) {
+        val respuesta = api.eliminarPago(pago.id, motivo)
+        if (!respuesta.isSuccessful) throw HttpException(respuesta)
+        refrescarPagos()
+    }
+
+    // Los cambios en los pagos que hizo la Tesorería, lo más nuevo primero. Si no hay conexión, lanza el error.
+    suspend fun obtenerHistorialPagos(): List<HistorialPago> {
+        return api.obtenerHistorialPagos()
     }
 
     // Inicia sesión en el servidor para activar la puerta. Solo la directiva puede: si no lo es, el servidor
