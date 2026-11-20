@@ -53,7 +53,7 @@ class NuevaReservaViewModelTest : StringSpec({
         val repositorio = mockk<JuntaRepository>()
         val vm = crear(repositorio)
 
-        vm.guardar(1) { }
+        vm.guardar { }
 
         val errores = vm.estado.value.errores
         errores.dependencia shouldBe "Elige una dependencia"
@@ -84,7 +84,7 @@ class NuevaReservaViewModelTest : StringSpec({
 
     "cambiar un campo borra su error" {
         val vm = crear(mockk())
-        vm.guardar(1) { }
+        vm.guardar { }
 
         vm.onDependenciaChange(salon)
 
@@ -98,7 +98,7 @@ class NuevaReservaViewModelTest : StringSpec({
         vm.llenarCorrectamente()
         var salio = false
 
-        vm.guardar(1) { salio = true }
+        vm.guardar { salio = true }
 
         salio shouldBe true
         coVerify(exactly = 1) { repositorio.crearReserva(1, "2100-01-01", "18:00", "20:00") }
@@ -112,9 +112,23 @@ class NuevaReservaViewModelTest : StringSpec({
         vm.llenarCorrectamente()
         var salio = false
 
-        vm.guardar(1) { salio = true }
+        vm.guardar { salio = true }
 
         salio shouldBe false
         vm.estado.value.errores.general shouldBe "Ese horario ya está ocupado por una reserva confirmada"
+    }
+
+    "un doble toque en Enviar crea una sola solicitud" {
+        val repositorio = mockk<JuntaRepository>()
+        val respuesta = kotlinx.coroutines.CompletableDeferred<Unit>()
+        coEvery { repositorio.crearReserva(any(), any(), any(), any()) } coAnswers { respuesta.await() }
+        val vm = crear(repositorio)
+        vm.llenarCorrectamente()
+
+        vm.guardar { }
+        vm.guardar { }
+        respuesta.complete(Unit)
+
+        coVerify(exactly = 1) { repositorio.crearReserva(any(), any(), any(), any()) }
     }
 })

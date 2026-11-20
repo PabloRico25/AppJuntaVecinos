@@ -21,12 +21,6 @@ interface ReservaDao {
     @Query("SELECT * FROM ReservaEntity WHERE id = :id")
     suspend fun obtenerPorId(id: Int): ReservaEntity?
 
-    @Query("SELECT * FROM ReservaEntity WHERE vecinoId = :vecinoId ORDER BY fecha")
-    suspend fun obtenerPorVecino(vecinoId: Int): List<ReservaEntity>
-
-    @Query("SELECT * FROM ReservaEntity WHERE dependenciaId = :dependenciaId AND fecha = :fecha AND estado = 'CONFIRMADA'")
-    suspend fun obtenerConfirmadas(dependenciaId: Int, fecha: String): List<ReservaEntity>
-
     @Query("SELECT * FROM ReservaEntity WHERE vecinoId = :vecinoId ORDER BY fecha, horaInicio")
     fun observarPorVecino(vecinoId: Int): Flow<List<ReservaEntity>>
 

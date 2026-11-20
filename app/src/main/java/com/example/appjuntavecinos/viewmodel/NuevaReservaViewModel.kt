@@ -8,8 +8,8 @@ import com.example.appjuntavecinos.data.model.NuevaReservaErrores
 import com.example.appjuntavecinos.data.model.NuevaReservaUiState
 import com.example.appjuntavecinos.data.remote.mensajeDeError
 import com.example.appjuntavecinos.data.repository.JuntaRepository
-import com.example.appjuntavecinos.utils.fechaDeHoy
-import com.example.appjuntavecinos.utils.fechaDesdeMillis
+import com.example.appjuntavecinos.utils.formato.fechaDeHoy
+import com.example.appjuntavecinos.utils.formato.fechaDesdeMillis
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -107,15 +107,18 @@ class NuevaReservaViewModel(
         return nuevosErrores == NuevaReservaErrores()
     }
 
-    // Ya no se calcula el choque de horario aquí: lo decide el servidor, que ve todas las reservas
+    // Mientras se envía, un segundo toque no hace nada: así un doble toque no crea dos solicitudes iguales
+    private var enviando = false
+
+    // El choque de horario no se calcula aquí: lo decide el servidor, que ve todas las reservas
     // (un vecino solo tiene las suyas). Si responde con error, se muestra su mensaje.
-    fun guardar(vecinoId: Int, onExito: () -> Unit) {
-        if (!validarFormulario()) return
+    fun guardar(onExito: () -> Unit) {
+        if (enviando || !validarFormulario()) return
+        val actual = _estado.value
+        val dependencia = actual.dependencia ?: return
+        enviando = true
 
         viewModelScope.launch {
-            val actual = _estado.value
-            val dependencia = actual.dependencia ?: return@launch
-
             try {
                 repositorio.crearReserva(dependencia.id, actual.fecha, actual.horaInicio, actual.horaFin)
                 onExito()
@@ -123,6 +126,8 @@ class NuevaReservaViewModel(
                 _estado.update {
                     it.copy(errores = it.errores.copy(general = mensajeDeError(e)))
                 }
+            } finally {
+                enviando = false
             }
         }
     }

@@ -34,10 +34,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.unit.dp
-import com.example.appjuntavecinos.ui.components.ActivarPuertaDialog
 import com.example.appjuntavecinos.ui.components.botones.BotonJunta
 import com.example.appjuntavecinos.ui.components.imagenes.IconoDeError
 import com.example.appjuntavecinos.ui.components.imagenes.LogoJuntaZaror
+import com.example.appjuntavecinos.ui.components.puerta.ActivarPuertaDialog
 import com.example.appjuntavecinos.ui.components.tarjetas.sacudirSiHayError
 import com.example.appjuntavecinos.viewmodel.LoginViewModel
 import com.example.appjuntavecinos.viewmodel.PuertaViewModel
@@ -49,7 +49,7 @@ fun LoginScreen(
     onLoginValido: () -> Unit
 ) {
     val estado by viewModel.estado.collectAsState()
-    // Al enviar se oculta el teclado: si no, tapa el mensaje de error y el aviso de carga
+    // Al enviar se oculta el teclado: si no, tapa el mensaje de error y el aviso de carga.
     // No visto en clase: LocalSoftwareKeyboardController permite ocultar el teclado desde el código.
     val teclado = LocalSoftwareKeyboardController.current
     fun enviar() {

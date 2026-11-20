@@ -9,10 +9,14 @@ import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.shouldBe
 import io.mockk.coEvery
 import io.mockk.coVerify
+import io.mockk.every
 import io.mockk.mockk
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.setMain
@@ -30,6 +34,7 @@ class MisReservasViewModelTest : StringSpec({
         val repo = mockk<JuntaRepository>()
         coEvery { repo.obtenerDependencias() } returns emptyList()
         coEvery { repo.obtenerUsuarios() } returns emptyList()
+        every { repo.observarTodasLasReservas() } returns flowOf(emptyList())
         return repo
     }
 
@@ -109,5 +114,20 @@ class MisReservasViewModelTest : StringSpec({
         vm.cancelar(pendiente.copy(estado = "CONFIRMADA"))
 
         coVerify(exactly = 0) { repo.cancelarReserva(any()) }
+    }
+
+    "las reservas pagadas se vuelven a pedir cuando cambian las reservas guardadas" {
+        val repo = repositorio()
+        val guardadas = MutableStateFlow(listOf(pendiente))
+        every { repo.observarTodasLasReservas() } returns guardadas
+        coEvery { repo.refrescarReservas() } returns true
+        coEvery { repo.obtenerReservasPagadas() } returnsMany listOf(emptyList(), listOf(1))
+        val vm = crear(repo)
+
+        vm.reservasPagadas.first() shouldBe emptyList()
+
+        guardadas.value = listOf(pendiente.copy(estado = "CONFIRMADA"))
+
+        vm.reservasPagadas.first() shouldBe listOf(1)
     }
 })

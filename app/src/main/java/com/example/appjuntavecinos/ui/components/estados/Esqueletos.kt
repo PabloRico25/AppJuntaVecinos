@@ -90,7 +90,6 @@ private fun TarjetaDeEsqueleto(contenido: @Composable () -> Unit) {
     }
 }
 
-// La lista de Mis reservas mientras carga
 @Composable
 fun EsqueletoListaReservas(modifier: Modifier = Modifier, cantidad: Int = 4) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -110,7 +109,6 @@ fun EsqueletoListaReservas(modifier: Modifier = Modifier, cantidad: Int = 4) {
     }
 }
 
-// El Detalle de una reserva mientras carga
 @Composable
 fun EsqueletoDetalle(modifier: Modifier = Modifier) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(16.dp)) {
@@ -137,7 +135,6 @@ fun EsqueletoDetalle(modifier: Modifier = Modifier) {
     }
 }
 
-// Las franjas de Disponibilidad mientras cargan
 @Composable
 fun EsqueletoDisponibilidad(modifier: Modifier = Modifier, cantidad: Int = 4) {
     Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(8.dp)) {

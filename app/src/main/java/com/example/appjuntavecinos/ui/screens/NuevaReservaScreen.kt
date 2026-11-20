@@ -35,22 +35,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.appjuntavecinos.R
-import com.example.appjuntavecinos.ui.components.estados.BannerError
 import com.example.appjuntavecinos.ui.components.botones.BotonContorno
 import com.example.appjuntavecinos.ui.components.botones.BotonJunta
 import com.example.appjuntavecinos.ui.components.botones.BotonTexto
 import com.example.appjuntavecinos.ui.components.botones.FilaCampoYBoton
+import com.example.appjuntavecinos.ui.components.estados.BannerError
+import com.example.appjuntavecinos.ui.components.estructura.MenuDesplegable
 import com.example.appjuntavecinos.ui.components.imagenes.IconoDeError
-import com.example.appjuntavecinos.ui.components.MenuDesplegable
 import com.example.appjuntavecinos.ui.components.tarjetas.sacudirSiHayError
-import com.example.appjuntavecinos.utils.HORA_APERTURA
-import com.example.appjuntavecinos.utils.HORA_CIERRE
-import com.example.appjuntavecinos.utils.fechaParaMostrar
+import com.example.appjuntavecinos.utils.formato.fechaParaMostrar
+import com.example.appjuntavecinos.utils.reservas.HORA_APERTURA
+import com.example.appjuntavecinos.utils.reservas.HORA_CIERRE
 import com.example.appjuntavecinos.viewmodel.NuevaReservaViewModel
 
 @Composable
 fun NuevaReservaScreen(
-    vecinoId: Int,
     onReservaCreada: () -> Unit,
     viewModel: NuevaReservaViewModel = viewModel()
 ) {
@@ -143,7 +142,7 @@ fun NuevaReservaScreen(
         estado.errores.general?.let { BannerError(it) }
 
         BotonJunta(
-            onClick = { viewModel.guardar(vecinoId, onReservaCreada) },
+            onClick = { viewModel.guardar(onReservaCreada) },
             modifier = Modifier.fillMaxWidth()
         ) {
             Text("Solicitar reserva")

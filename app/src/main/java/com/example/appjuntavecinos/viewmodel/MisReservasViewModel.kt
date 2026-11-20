@@ -8,11 +8,12 @@ import com.example.appjuntavecinos.data.model.ReservaEntity
 import com.example.appjuntavecinos.data.model.UsuarioEntity
 import com.example.appjuntavecinos.data.remote.mensajeDeError
 import com.example.appjuntavecinos.data.repository.JuntaRepository
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.launch
 
 class MisReservasViewModel(
@@ -41,8 +42,10 @@ class MisReservasViewModel(
     val errorCancelar: StateFlow<String?> = _errorCancelar.asStateFlow()
 
     // Las reservas con arriendo pagado las informa el servidor (un vecino no tiene el detalle en Room).
-    // Se emite una vez, cuando llega la respuesta: mientras tanto las pantallas ven null (cargando).
-    val reservasPagadas: Flow<List<Int>> = flow { emit(repositorio.obtenerReservasPagadas()) }
+    // No visto en clase: mapLatest. Se vuelven a pedir cada vez que cambian las reservas guardadas (la app las refresca cada 10 segundos), así
+    // el ticket aparece o desaparece sin salir de la pantalla. Mientras llega la primera respuesta, las pantallas ven null.
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val reservasPagadas: Flow<List<Int>> = repositorio.observarTodasLasReservas().mapLatest { repositorio.obtenerReservasPagadas() }
 
     init {
         viewModelScope.launch {

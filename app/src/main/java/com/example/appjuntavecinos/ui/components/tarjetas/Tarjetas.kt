@@ -46,12 +46,12 @@ import com.example.appjuntavecinos.R
 import com.example.appjuntavecinos.ui.components.estados.animacionesActivas
 import com.example.appjuntavecinos.ui.components.imagenes.CategoriaDeGasto
 import com.example.appjuntavecinos.ui.theme.JuntaTheme
-import com.example.appjuntavecinos.utils.CurvaJunta
-import com.example.appjuntavecinos.utils.DURACION_ENFASIS_MS
-import com.example.appjuntavecinos.utils.DURACION_NORMAL_MS
+import com.example.appjuntavecinos.utils.interfaz.CurvaJunta
+import com.example.appjuntavecinos.utils.interfaz.DURACION_ENFASIS_MS
+import com.example.appjuntavecinos.utils.interfaz.DURACION_NORMAL_MS
 
 // Piezas base del kit de diseño: tarjeta blanca con borde suave, ficha de ícono y etiqueta de estado con ícono.
-// El estado ya no se dice solo con el color: lleva ícono y texto (accesibilidad, no depender del color).
+// El estado no se dice solo con el color: lleva ícono y texto (accesibilidad, no depender del color).
 
 @Composable
 fun EtiquetaEstado(estado: String, texto: String, modifier: Modifier = Modifier) {
@@ -126,7 +126,6 @@ fun BloqueConFoto(
     }
 }
 
-// Tarjeta de una reserva en la lista.
 @Composable
 fun TarjetaReserva(
     nombre: String,
