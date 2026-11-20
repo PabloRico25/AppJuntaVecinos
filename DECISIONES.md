@@ -12,8 +12,18 @@ Este documento explica por qué la app y el backend de Junta Zaror están hechos
 | El token de sesión vive solo en memoria. La excepción es el de la puerta, que se guarda en DataStore | Guardar también el de sesión en el teléfono | Al cerrar la app hay que entrar otra vez, pero no queda una credencial en disco. La puerta es un aparato fijo donde nadie inicia sesión, por eso ahí sí se guarda. Si el servidor responde 401 con una sesión abierta, la app avisa que venció y vuelve al login |
 | La clave se envía al servidor tal cual y allá se guarda con SHA-256 | Calcular el hash en la app | Así el servidor es quien decide cómo guardar las claves. Por la red local de desarrollo viaja sin cifrar. En un uso real iría sobre HTTPS |
 | El respaldo automático de Android está desactivado (`allowBackup="false"`) | Dejarlo activo con las reglas de plantilla | El modo puerta guarda en el teléfono un token de 7 días, y Room guarda una copia de reservas y pagos. Con el respaldo activo, esos datos viajarían a la cuenta de Google de quien use el teléfono |
+| La API externa es la de feriados de Chile (Nager.Date), mostrada en Disponibilidad | Indicadores económicos para Finanzas, o una pasarela de pago | La rúbrica pide una API externa integrada en la pantalla. Los feriados ayudan a elegir el día de una reserva. La propuesta del docente prohíbe integrar pasarelas de pago, y Nager.Date es gratuita y sin clave |
+| Notificaciones locales: la app revisa el servidor cada 10 segundos con la sesión abierta y avisa lo que cambió | Notificaciones push con Firebase Cloud Messaging | La propuesta del docente permite notificaciones locales. No requieren cambiar el backend ni crear una cuenta externa, y en la presentación las apps están abiertas. El costo: con la app cerrada no llegan |
+| Cada cambio en los pagos queda en un historial del servidor que nadie puede borrar, y toda la comunidad lo ve en la campana | Avisar solo con notificaciones | Solo Tesorería puede editar o eliminar pagos. Si alguien quisiera esconder un cambio, el historial lo delata: guarda el monto anterior y el nuevo, el motivo y la hora. La notificación llega solo con la app abierta, pero el historial queda para quien la abra después. Se muestra el cargo y no el nombre, porque la propuesta pide no exponer datos personales a los vecinos |
+| El motivo es obligatorio al editar y al eliminar un pago, y opcional al registrar | Pedirlo siempre, o nunca | Registrar un pago es lo normal. Corregirlo o borrarlo es lo que la comunidad necesita entender. Lo revisan la app y el servidor, así que no se salta desde Postman |
+| La cobertura se mide sobre el código lógico, sin las pantallas, lo que Room genera ni lo atado al teléfono | Medir todo el proyecto | La rúbrica pide el 80 % del "código lógico". Las pantallas se prueban con Compose UI Test en el teléfono, y el código generado por Room no lo escribimos. La lista de lo excluido está en el README |
+| La API externa tiene su propio `FeriadosInstance`, sin `TokenInterceptor` | Agregarla al `RetrofitInstance` del servidor | No se envía el token de la junta a un servicio de terceros, y la falla de uno no afecta al otro. Sigue el patrón `RetrofitInstance` del ejemplo `AppEjemplo` del docente |
 | La dirección del servidor sale de `build.gradle.kts` (`-PurlServidor=...`). Por defecto es `10.0.2.2:9090`, la del emulador | Escribir la IP en el código | Un mismo código sirve para el emulador y para un teléfono real. La IP del equipo no queda en el repositorio. Android solo permite http hacia las direcciones listadas en `network_security_config.xml` |
 | El teléfono usa `targetSdk` 36 y no 37 | Subir a 37 | En un emulador con Android 17 el sistema bloquea las conexiones a la red local sin un permiso especial. El ejemplo del docente también usa 36 |
+| `GET /usuarios` entrega nombre, rol y cargo, con el correo vacío | Entregar la ficha completa | Cualquier sesión puede pedir la lista, porque la app muestra quién pidió o gestionó una reserva. Un vecino no necesita el correo de los demás, y la propuesta pide no exponer datos personales |
+| Un segundo toque en Enviar no crea otra solicitud | Confiar en que la persona toque una vez | Un doble toque creaba dos reservas pendientes iguales, y el servidor permite varias solicitudes del mismo horario mientras ninguna esté confirmada |
+| Las reservas pagadas se vuelven a pedir cada vez que cambian las reservas guardadas | Pedirlas una vez al abrir la pantalla | Con las notificaciones, el vecino puede estar mirando su reserva cuando la Tesorería registra o elimina el pago. Así el botón del ticket aparece o desaparece solo |
+| La app no tiene sonidos propios | Un pitido al abrir o rechazar la puerta | Las notificaciones ya suenan con el tono del teléfono, y la rúbrica no lo pide |
 
 ## Estructura de la app
 
@@ -21,19 +31,19 @@ Este documento explica por qué la app y el backend de Junta Zaror están hechos
 |---|---|---|
 | `repository/` va dentro de `data/` | Al lado de `data/`, como en las guías 14 y 15 | Es lo que muestra el documento "Arquitectura de una APP". Cambiarlo toca más de 14 archivos |
 | Los DAO y `AppDatabase` están en `data/repository/` | Una carpeta aparte | El docente no define dónde van. Quedan junto al repositorio que los usa |
-| Existen `navigation/` y `utils/`, que el documento no lista | Meter todo en `ui/` | Navegación y lógica pura no son interfaz. `utils/` guarda las reglas que se prueban sin Android: fechas, bloques, QR, resumen y cargo |
+| Existen `navigation/` y `utils/` (con subcarpetas por tema), que el documento no lista | Meter todo en `ui/` | Navegación y lógica pura no son interfaz. `utils/` guarda las reglas que se prueban sin Android: fechas, bloques, QR, resumen y cargo |
 | Cada flujo tiene una clase `UiState` en `data/model/` | Un `StateFlow` por cada dato, como en los ejemplos del docente | Un solo estado por pantalla deja en un lugar los errores de cada campo. No son datos del dominio, solo lo que la pantalla muestra |
 | Las validaciones están en los ViewModel y en `utils/`, no en las pantallas | Validar dentro de la interfaz | Se pueden probar sin abrir una pantalla, y las pantallas solo muestran el resultado |
-| Los ViewModel reciben el repositorio por constructor | Crearlo adentro | Permite reemplazarlo por uno falso en las pruebas. Hay un constructor secundario para que Compose los cree como siempre |
+| Los ViewModel reciben el repositorio por constructor, y tienen otro constructor con solo `Application` | Crearlo adentro, como en el ejemplo del docente | Las pruebas pueden pasar un repositorio falso con MockK. La app los sigue creando con `viewModel()`, como se vio en clase |
 
 ## Pruebas y entrega
 
 | Decisión | Alternativa | Por qué |
 |---|---|---|
-| 157 pruebas unitarias en `src/test` con Kotest, MockK y coroutines-test | Pruebas con JUnit 4 | Kotest permite describir cada regla con una frase. Corren en el computador, sin emulador, y se ejecutan con JUnit Platform |
+| 224 pruebas unitarias en `src/test` con Kotest, MockK y coroutines-test, y cobertura medida con JaCoCo (83 % del código lógico) | Pruebas con JUnit 4, sin medir | Kotest permite describir cada regla con una frase. Corren en el computador, sin emulador. La rúbrica pide cubrir el 80 % del código lógico, y JaCoCo viene en el plugin de Android |
 | 16 pruebas de pantalla con Compose UI Test (`androidTest`), solo de las pantallas que no dependen del servidor | Probar todas las pantallas | Las demás necesitan datos del servidor y probarlas pediría un servidor falso. Se priorizó probar la lógica, donde están las reglas, y esas pantallas se revisaron a mano en el emulador y en teléfonos, en modo claro y oscuro |
 | El APK de `release` usa la optimización de R8 con un archivo `proguard-rules.pro` | Dejarla apagada, como en el ejemplo del docente | Reduce el tamaño. Con la optimización activa Gson y Retrofit necesitan reglas para no romperse, y se comprobó que el APK de `release` funciona |
-| El keystore queda fuera del repositorio y solo lo maneja Alex en Android Studio | Guardarlo en el repositorio | Una llave de firma no se comparte. Si se pierde, no se puede actualizar la app |
+| La firma del release está en `build.gradle.kts` (`signingConfigs`) y lee sus datos de `keystore.properties`, que no se sube. El `.jks` va aparte, en el zip de la entrega | Firmar solo con el asistente de Android Studio, o subir la llave | La rúbrica pide la configuración de la firma en `build.gradle` y el `.jks`. El repositorio es público y una llave de firma no se comparte: si se pierde, no se puede actualizar la app |
 
 ## Diseño
 
@@ -72,17 +82,19 @@ Este documento explica por qué la app y el backend de Junta Zaror están hechos
 | `pago-service` pregunta a `reserva-service` si la reserva está confirmada | Que la app lo compruebe | Las reglas de dinero no pueden depender de lo que diga la app |
 | Los controladores devuelven las entidades, y los DTO se usan en las peticiones | DTO también para las respuestas | Menos clases. Para un vecino, `GET /pagos` entrega los campos privados vacíos. Crear los DTO de respuesta es una mejora posible |
 | Los errores usan `ResponseStatusException` con un manejador central | Excepciones propias, como en el ejemplo del docente | Equivalente: el cuerpo del error es el mismo en los tres servicios |
-| La puerta se activa con un inicio de sesión de la directiva, con un token de 7 días | Una clave fija en el aparato | Solo la directiva puede activar una puerta y se puede identificar quién lo hizo. El token sirve únicamente para registrar accesos |
+| La puerta se activa con un inicio de sesión de la directiva, con un token de 7 días | Una clave fija en el aparato | Solo la directiva puede activar una puerta y se puede identificar quién lo hizo. El costo: el token lleva los mismos permisos de esa cuenta. Restringirlo a registrar ingresos está en lo que no se hizo |
 | El QR se genera y se firma en la app. El servidor guarda qué QR ya se usó | Que el servidor firme el QR | Es lo que alcanzó el tiempo. Su límite: la clave de firma está dentro de la app |
 
 ## Lo que no se hizo
 
 | Pendiente | Qué haría falta |
 |---|---|
-| Notificaciones cuando cambia el estado de una reserva | Avisos locales al refrescar, o un servicio de mensajes. Hoy la app avisa solo dentro de la pantalla |
+| Notificaciones con la app cerrada | Un servicio de mensajes (Firebase Cloud Messaging): proyecto en Firebase, tabla de tokens por teléfono en el backend y envío desde los servicios. Hoy los avisos son locales y llegan con la app abierta |
 | Operaciones sin conexión que se envían después | Una cola de operaciones pendientes con reintentos |
 | Subir el comprobante de pago al servidor | Un endpoint `multipart`. Hoy solo viaja la referencia |
 | Tablas `historial_reserva`, `categoria_movimiento`, `comprobante`, `informe_financiero` y `rol` | La propuesta dice que los atributos pueden ajustarse. `historial_reserva` sería la primera |
 | Docker | Hay `Dockerfile` para dos servicios, pero no se ejecutan. El backend se enciende con scripts de PowerShell |
 | QR firmado por el servidor | Dos rutas nuevas y reescribir en Java la validación de la puerta |
+| Revisar el pago al validar un QR | Que Escanear y la puerta pregunten al servidor si el arriendo sigue pagado. Hoy revisan la firma, la sala, el horario y si ya se usó |
+| Token de la puerta que solo sirva para registrar ingresos | Un dato en el token que diga que es una puerta, y que los servicios lo revisen |
 | Escanear: mensajes de "ya usado", "otra sala" y "sin conexión" con las pantallas del diseñador | Una decisión de producto sobre qué debe mostrar cada caso |
