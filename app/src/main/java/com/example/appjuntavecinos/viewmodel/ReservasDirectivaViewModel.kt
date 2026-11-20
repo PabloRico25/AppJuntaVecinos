@@ -8,7 +8,7 @@ import com.example.appjuntavecinos.data.model.ReservaEntity
 import com.example.appjuntavecinos.data.model.UsuarioEntity
 import com.example.appjuntavecinos.data.remote.mensajeDeError
 import com.example.appjuntavecinos.data.repository.JuntaRepository
-import com.example.appjuntavecinos.ui.components.ActualizarAlVolver
+import com.example.appjuntavecinos.ui.components.estructura.ActualizarAlVolver
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -16,9 +16,12 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 
-class ReservasDirectivaViewModel(application: Application) : AndroidViewModel(application) {
+class ReservasDirectivaViewModel(
+    application: Application,
+    private val repositorio: JuntaRepository
+) : AndroidViewModel(application) {
 
-    private val repositorio = JuntaRepository(application)
+    constructor(application: Application) : this(application, JuntaRepository(application))
 
     val reservas: Flow<List<ReservaEntity>> = repositorio.observarTodasLasReservas()
         .map { lista -> lista.sortedBy { if (it.estado == "PENDIENTE") 0 else 1 } }
@@ -43,10 +46,9 @@ class ReservasDirectivaViewModel(application: Application) : AndroidViewModel(ap
         }
     }
 
-    // gestionadaPorId ya no se usa: el servidor toma quién confirma desde el token
+    // Quién confirma o rechaza lo toma el servidor del token
     fun confirmar(
         reserva: ReservaEntity,
-        gestionadaPorId: Int,
         puedeConfirmar: Boolean,
         onResultado: (String) -> Unit
     ) {
@@ -68,7 +70,6 @@ class ReservasDirectivaViewModel(application: Application) : AndroidViewModel(ap
 
     fun rechazar(
         reserva: ReservaEntity,
-        gestionadaPorId: Int,
         puedeConfirmar: Boolean,
         onResultado: (String) -> Unit
     ) {

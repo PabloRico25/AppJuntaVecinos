@@ -27,22 +27,21 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.appjuntavecinos.R
-import com.example.appjuntavecinos.ui.components.ActualizarAlVolver
-import com.example.appjuntavecinos.ui.components.tarjetas.AvisoInformativo
-import com.example.appjuntavecinos.ui.components.tarjetas.BloqueConFoto
 import com.example.appjuntavecinos.ui.components.botones.BotonJunta
 import com.example.appjuntavecinos.ui.components.estados.EstadoVacio
+import com.example.appjuntavecinos.ui.components.estructura.ActualizarAlVolver
+import com.example.appjuntavecinos.ui.components.imagenes.fotoDeSala
+import com.example.appjuntavecinos.ui.components.tarjetas.AvisoInformativo
+import com.example.appjuntavecinos.ui.components.tarjetas.BloqueConFoto
 import com.example.appjuntavecinos.ui.components.tarjetas.EtiquetaEstado
 import com.example.appjuntavecinos.ui.components.tarjetas.TarjetaBlanca
 import com.example.appjuntavecinos.ui.components.tarjetas.aparecerEscalonado
-import com.example.appjuntavecinos.ui.components.imagenes.fotoDeSala
 import com.example.appjuntavecinos.ui.theme.JuntaTheme
-import com.example.appjuntavecinos.utils.fechaParaMostrar
+import com.example.appjuntavecinos.utils.formato.fechaParaMostrar
 import com.example.appjuntavecinos.viewmodel.ReservasDirectivaViewModel
 
 @Composable
 fun ReservasDirectivaScreen(
-    gestionadaPorId: Int,
     puedeConfirmar: Boolean,
     onAviso: (String) -> Unit,
     viewModel: ReservasDirectivaViewModel = viewModel()
@@ -104,7 +103,7 @@ fun ReservasDirectivaScreen(
                             if (reserva.estado == "PENDIENTE" && puedeConfirmar) {
                                 Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                                     BotonJunta(
-                                        onClick = { viewModel.confirmar(reserva, gestionadaPorId, puedeConfirmar, onAviso) },
+                                        onClick = { viewModel.confirmar(reserva, puedeConfirmar, onAviso) },
                                         modifier = Modifier.weight(1f)
                                     ) {
                                         Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -112,7 +111,7 @@ fun ReservasDirectivaScreen(
                                         Text("Confirmar", fontWeight = FontWeight.Bold)
                                     }
                                     BotonJunta(
-                                        onClick = { viewModel.rechazar(reserva, gestionadaPorId, puedeConfirmar, onAviso) },
+                                        onClick = { viewModel.rechazar(reserva, puedeConfirmar, onAviso) },
                                         modifier = Modifier.weight(1f),
                                         colors = ButtonDefaults.buttonColors(
                                             containerColor = JuntaTheme.colores.rechazadaContenedor,

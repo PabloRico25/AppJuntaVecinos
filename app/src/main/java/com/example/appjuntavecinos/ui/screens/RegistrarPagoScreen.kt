@@ -35,8 +35,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -51,21 +51,20 @@ import androidx.core.content.ContextCompat
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import com.example.appjuntavecinos.R
-import com.example.appjuntavecinos.ui.components.estados.BannerError
 import com.example.appjuntavecinos.ui.components.botones.BotonContorno
 import com.example.appjuntavecinos.ui.components.botones.BotonJunta
 import com.example.appjuntavecinos.ui.components.botones.BotonTexto
 import com.example.appjuntavecinos.ui.components.botones.FilaCampoYBoton
+import com.example.appjuntavecinos.ui.components.estados.BannerError
+import com.example.appjuntavecinos.ui.components.estructura.MenuDesplegable
 import com.example.appjuntavecinos.ui.components.imagenes.IconoDeError
-import com.example.appjuntavecinos.ui.components.MenuDesplegable
 import com.example.appjuntavecinos.ui.components.tarjetas.sacudirSiHayError
-import com.example.appjuntavecinos.utils.crearUriCamara
-import com.example.appjuntavecinos.utils.fechaParaMostrar
+import com.example.appjuntavecinos.utils.finanzas.crearUriCamara
+import com.example.appjuntavecinos.utils.formato.fechaParaMostrar
 import com.example.appjuntavecinos.viewmodel.RegistrarPagoViewModel
 
 @Composable
 fun RegistrarPagoScreen(
-    registradoPorId: Int,
     puedeRegistrar: Boolean,
     onPagoRegistrado: () -> Unit,
     viewModel: RegistrarPagoViewModel = viewModel()
@@ -281,7 +280,7 @@ fun RegistrarPagoScreen(
         estado.errores.general?.let { BannerError(it) }
 
         BotonJunta(
-            onClick = { viewModel.guardar(registradoPorId, puedeRegistrar, onPagoRegistrado) },
+            onClick = { viewModel.guardar(puedeRegistrar, onPagoRegistrado) },
             enabled = !estado.guardando,
             modifier = Modifier.fillMaxWidth()
         ) {

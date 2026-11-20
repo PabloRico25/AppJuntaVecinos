@@ -1,7 +1,17 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.ksp)
+}
+
+// Datos de la firma del APK release: ruta del .jks, alias y claves. Viven en keystore.properties, en la raíz
+// del proyecto, que no se sube a git (ver keystore.properties.ejemplo). Si el archivo no está, el release
+// se genera sin firmar y se puede firmar a mano desde Android Studio, como se vio en clase.
+val propiedadesFirma = Properties().apply {
+    val archivo = rootProject.file("keystore.properties")
+    if (archivo.exists()) archivo.inputStream().use { load(it) }
 }
 
 android {
@@ -28,8 +38,29 @@ android {
         buildConfigField("String", "URL_SERVIDOR", "\"$urlServidor\"")
     }
 
+    // La firma se vio en clase con el asistente de Android Studio. No visto en clase: escribirla aquí, para que
+    // gradlew assembleRelease genere el APK ya firmado
+    signingConfigs {
+        create("release") {
+            if (!propiedadesFirma.isEmpty) {
+                storeFile = file(propiedadesFirma.getProperty("storeFile"))
+                storePassword = propiedadesFirma.getProperty("storePassword")
+                keyAlias = propiedadesFirma.getProperty("keyAlias")
+                keyPassword = propiedadesFirma.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
+        // No visto en clase: JaCoCo viene incluido en el plugin de Android. Mide qué parte del código recorren las
+        // pruebas unitarias. El informe se genera con: gradlew createDebugUnitTestCoverageReport
+        debug {
+            enableUnitTestCoverage = true
+        }
         release {
+            if (!propiedadesFirma.isEmpty) {
+                signingConfig = signingConfigs.getByName("release")
+            }
             optimization {
                 enable = true
             }

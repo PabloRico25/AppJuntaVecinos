@@ -4,11 +4,11 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.appjuntavecinos.data.repository.JuntaRepository
-import com.example.appjuntavecinos.ui.components.ActualizarAlVolver
-import com.example.appjuntavecinos.utils.ResumenFinanciero
-import com.example.appjuntavecinos.utils.calcularResumen
-import com.example.appjuntavecinos.utils.fechaDeHoy
-import com.example.appjuntavecinos.utils.sumarMeses
+import com.example.appjuntavecinos.ui.components.estructura.ActualizarAlVolver
+import com.example.appjuntavecinos.utils.finanzas.ResumenFinanciero
+import com.example.appjuntavecinos.utils.finanzas.calcularResumen
+import com.example.appjuntavecinos.utils.formato.fechaDeHoy
+import com.example.appjuntavecinos.utils.formato.sumarMeses
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -17,9 +17,12 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class ResumenViewModel(application: Application) : AndroidViewModel(application) {
+class ResumenViewModel(
+    application: Application,
+    private val repositorio: JuntaRepository
+) : AndroidViewModel(application) {
 
-    private val repositorio = JuntaRepository(application)
+    constructor(application: Application) : this(application, JuntaRepository(application))
 
     val mesActual: String = fechaDeHoy().take(7)
 

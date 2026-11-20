@@ -10,19 +10,22 @@ import com.example.appjuntavecinos.data.model.RegistrarPagoUiState
 import com.example.appjuntavecinos.data.model.ReservaEntity
 import com.example.appjuntavecinos.data.remote.mensajeDeError
 import com.example.appjuntavecinos.data.repository.JuntaRepository
-import com.example.appjuntavecinos.utils.fechaDeHoy
-import com.example.appjuntavecinos.utils.fechaDesdeMillis
-import com.example.appjuntavecinos.utils.fechaParaMostrar
-import com.example.appjuntavecinos.utils.guardarComprobante
+import com.example.appjuntavecinos.utils.finanzas.guardarComprobante
+import com.example.appjuntavecinos.utils.formato.fechaDeHoy
+import com.example.appjuntavecinos.utils.formato.fechaDesdeMillis
+import com.example.appjuntavecinos.utils.formato.fechaParaMostrar
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
-class RegistrarPagoViewModel(application: Application) : AndroidViewModel(application) {
+class RegistrarPagoViewModel(
+    application: Application,
+    private val repositorio: JuntaRepository
+) : AndroidViewModel(application) {
 
-    private val repositorio = JuntaRepository(application)
+    constructor(application: Application) : this(application, JuntaRepository(application))
 
     private val _estado = MutableStateFlow(RegistrarPagoUiState())
     val estado: StateFlow<RegistrarPagoUiState> = _estado.asStateFlow()
@@ -150,8 +153,8 @@ class RegistrarPagoViewModel(application: Application) : AndroidViewModel(applic
         return nuevosErrores == RegistrarPagoErrores()
     }
 
-    // registradoPorId ya no se envía: el servidor lo toma del token
-    fun guardar(registradoPorId: Int, puedeRegistrar: Boolean, onExito: () -> Unit) {
+    // Quién registra lo toma el servidor del token
+    fun guardar(puedeRegistrar: Boolean, onExito: () -> Unit) {
         if (_estado.value.guardando) return
         if (!puedeRegistrar) {
             _estado.update {
