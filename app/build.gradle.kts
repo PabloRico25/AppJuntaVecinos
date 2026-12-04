@@ -7,8 +7,8 @@ plugins {
 }
 
 // Datos de la firma del APK release: ruta del .jks, alias y claves. Viven en keystore.properties, en la raíz
-// del proyecto, que no se sube a git (ver keystore.properties.ejemplo). Si el archivo no está, el release
-// se genera sin firmar y se puede firmar a mano desde Android Studio, como se vio en clase.
+// del proyecto. Para el EFT la llave (app/junta-zaror-eft.jks) y este archivo van en el repositorio, como pide la
+// pauta. Si el archivo no está, el release se genera sin firmar y se firma a mano desde Android Studio.
 val propiedadesFirma = Properties().apply {
     val archivo = rootProject.file("keystore.properties")
     if (archivo.exists()) archivo.inputStream().use { load(it) }
@@ -26,8 +26,8 @@ android {
         // No visto en clase: con 37 y un emulador Android 17, el sistema bloquea las conexiones a la
         // red local (10.0.2.2) sin un permiso especial. El ejemplo del docente usa 36.
         targetSdk = 36
-        versionCode = 2
-        versionName = "1.1"
+        versionCode = 3
+        versionName = "1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 

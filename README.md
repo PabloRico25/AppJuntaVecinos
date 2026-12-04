@@ -5,7 +5,7 @@ Aplicación Android para administrar los arriendos de las salas de una junta de 
 | | |
 |---|---|
 | Asignatura | DSY1105 Desarrollo de Aplicaciones Móviles, Duoc UC |
-| Evaluación | Parcial 4 (encargo) y Parcial 5 (defensa). Continúa el trabajo del Parcial 2 |
+| Evaluación | Examen Final Transversal (EFT). Continúa el trabajo del Parcial 2 y de los Parcial 4 y 5 |
 | Integrantes | Pablo Alexander Rico Rodríguez, William Martín Rodríguez Troncoso |
 | Planificación | [Tablero de Trello](https://trello.com/b/Cb8xIwiv/appjuntavecinos-parcial-2) |
 | Otros documentos | [DECISIONES.md](DECISIONES.md): por qué está hecho así. [README del backend](https://github.com/PabloRico25/junta-zaror-backend): endpoints, modelo de datos y cómo encenderlo |
@@ -13,6 +13,8 @@ Aplicación Android para administrar los arriendos de las salas de una junta de 
 ## Qué hace
 
 Los vecinos piden reservas del Salón Principal o de la Sala Multiuso. Cuando la reserva está confirmada y pagada, reciben un ticket con código QR. La directiva confirma o rechaza reservas, registra pagos, revisa las finanzas y valida los QR en la entrada. Una tablet fija en una sala puede validar los QR por sí sola (modo puerta). Cada cambio en los pagos queda en un historial que toda la comunidad ve, y la app avisa con notificaciones lo que hace el otro lado.
+
+La app tiene **4 roles con privilegios diferenciados**. En el código son 2 roles (`VECINO` y `DIRECTIVA`), y la directiva se divide en 3 cargos (`SECRETARIA`, `TESORERIA` y `PRESIDENCIA`) que habilitan botones distintos.
 
 | Usuario | Puede |
 |---|---|
@@ -55,6 +57,9 @@ La app sigue el patrón MVVM que se vio en clase (Guía 7 y el documento "Arquit
 | Pantalla | La usa | Qué hace |
 |---|---|---|
 | Login | Todos | Entra con correo y clave contra el servidor. Se cierra sesión desde el menú de la cuenta |
+| Crear cuenta | Quien no tiene cuenta | Registro con nombre, correo, clave y repetir clave, con el error de cada campo. Toda cuenta nueva es de vecino y entra con la sesión abierta |
+| Recuperar clave | Todos | Dos pasos: se pide un código con el correo y después se escribe con la clave nueva. No hay servidor de correo: en modo demostración el servidor devuelve el código y la pantalla lo muestra (decisión de alcance documentada en `CONTRATO_API.md`) |
+| Mi perfil | Todos | Edita el nombre y el correo desde el menú de la cuenta. El rol y el cargo solo se muestran |
 | Mis reservas | Vecino | Lista de reservas con su estado, con ícono y color. Al tocar una se abre su detalle |
 | Detalle de reserva | Vecino | Cancela si está pendiente. Abre el ticket si está confirmada y pagada |
 | Nueva reserva | Vecino | Formulario con validación de fecha, horas, horario de la sede y horario ocupado. Al enviarla muestra "Solicitud enviada" |
@@ -171,7 +176,7 @@ Además de las librerías marcadas "No" en la tabla de arriba. En el código cad
 | `BadgedBox` | `navigation/AppNavigation.kt` | El número rojo sobre la campana |
 | `rememberLazyListState` y `scrollToItem` | `ui/screens/PagosScreen.kt` | La lista sube al primero cuando llega un pago nuevo |
 | `buildConfigField` | `app/build.gradle.kts` | Cambia la dirección del servidor al compilar |
-| `signingConfigs` con `keystore.properties` | `app/build.gradle.kts` | La firma del APK sin escribir las claves en el repositorio |
+| `signingConfigs` con `keystore.properties` | `app/build.gradle.kts` | La firma del APK sin escribir las claves dentro de `build.gradle.kts` |
 | Configuración de seguridad de red | `res/xml/network_security_config.xml` | Permite http solo hacia el servidor de desarrollo |
 | Copia a `filesDir` | `utils/finanzas/ComprobanteUtils.kt` | Guarda el comprobante en la carpeta privada |
 | `BackHandler` y `keepScreenOn` | `ui/screens/PuertaScreen.kt` | Bloquean el botón atrás y mantienen la pantalla encendida |
@@ -191,6 +196,12 @@ Además de las librerías marcadas "No" en la tabla de arriba. En el código cad
 | `PathParser` (`Canvas` sí se vio) | `ui/components/imagenes/Ilustraciones.kt` | Convierte el trazo de un SVG en una figura, para dibujar las ilustraciones por código, incluida la casa animada del indicador de carga |
 | "Reducir animaciones" | `ui/components/estados/Esqueletos.kt` | Las animaciones se saltan si el teléfono lo pide |
 | `widthIn` y la clase de tamaño de ventana | `ui/components/estructura/ContenidoCentrado.kt` y Resumen | El contenido no se estira en una tablet |
+| `VisualTransformation.None` | `ui/components/formularios/CampoJunta.kt` | "No cambiar nada" al escribir, para los campos que no son de clave |
+| `filterIsInstance` | `utils/finanzas/ResumenFinanciero.kt` | Se queda solo con los pagos de consumo para sumar por categoría |
+| `popBackStack` con una ruta | `navigation/AppNavigation.kt` | Vuelve hasta el login desde la recuperación de clave |
+| `semantics` con `liveRegion` | `ui/components/estados/AvisosDeEstado.kt` y `ui/components/puerta/ResultadoDePuerta.kt` | El lector de pantalla lee el aviso cuando aparece (accesibilidad) |
+| `stateIn` | `viewmodel/PuertaViewModel.kt` | Convierte el flujo de DataStore en un `StateFlow` para la pantalla |
+| `Brush.verticalGradient` | `ui/components/tarjetas/Tarjetas.kt` | Oscurece la foto de la sala para que se lea el texto encima |
 
 ## Lo que se vio en clase y no se integró
 
@@ -234,13 +245,29 @@ Si el teléfono ya tenía la app instalada con otra firma, hay que desinstalarla
 | luis.rojas@zaror.test | Directiva, Tesorería |
 | carmen.vidal@zaror.test | Directiva, Presidencia |
 
+## Endpoints usados
+
+**Propios** (todos por el gateway, `http://<equipo>:9090`; el detalle de cada cuerpo está en el [README del backend](https://github.com/PabloRico25/junta-zaror-backend) y en su `CONTRATO_API.md`). Son las funciones de `data/remote/ApiService.kt`:
+
+| Servicio | Endpoints |
+|---|---|
+| auth | `POST /auth/login`, `POST /auth/registro`, `POST /auth/recuperar`, `POST /auth/restablecer`, `GET /usuarios`, `PUT /usuarios/yo` |
+| reservas y accesos | `GET /dependencias`, `GET /reservas`, `POST /reservas`, `PUT /reservas/{id}/cancelar`, `PUT /reservas/{id}/confirmar`, `PUT /reservas/{id}/rechazar`, `GET /reservas/ocupacion`, `GET /accesos/usadas`, `POST /accesos` |
+| pagos | `GET /pagos`, `GET /pagos/pagadas`, `POST /pagos`, `PUT /pagos/{id}`, `DELETE /pagos/{id}`, `GET /pagos/historial` |
+
+**Externo.** `GET https://date.nager.at/api/v3/PublicHolidays/{año}/CL`, los feriados de Chile (Nager.Date, pública y sin clave). Se llama con su propio Retrofit (`FeriadosInstance`), sin el token de la junta, y se muestra en Disponibilidad.
+
+## Trabajo colaborativo
+
+Planificación en el [tablero de Trello](https://trello.com/b/Cb8xIwiv/appjuntavecinos-parcial-2). Commits por persona en este repositorio, al 2026-12-03 (`git shortlog -sn --all`): Pablo Rico, 178; William Rodríguez (`williykz`), 6. En el backend: Pablo Rico, 21. El historial completo, con las ramas y los pull requests, está en la pestaña Commits de GitHub.
+
 ## Pruebas
 
-**224 pruebas unitarias** en `app/src/test`, con Kotest, MockK y coroutines-test. Cubren las reglas de fechas, bloques horarios, QR y puerta, el resumen financiero, las validaciones, los mensajes de error del servidor, el `TokenInterceptor`, los repositorios (incluido el de feriados), los avisos de notificación y los ViewModel del login, nueva reserva (incluido el doble toque), mis reservas, disponibilidad, reservas de la directiva, registrar pago, pagos, resumen y avisos. Se ejecutan con `gradlew testDebugUnitTest`.
+**259 pruebas unitarias** en `app/src/test`, con Kotest, MockK y coroutines-test. Cubren las reglas de fechas, bloques horarios, QR y puerta, el resumen financiero, las validaciones, los mensajes de error del servidor, el `TokenInterceptor`, los repositorios (incluido el de feriados), los avisos de notificación y los ViewModel del login, registro, perfil, recuperación de clave, nueva reserva (incluido el doble toque), mis reservas, disponibilidad, reservas de la directiva, registrar pago, pagos, resumen y avisos. Se ejecutan con `gradlew testDebugUnitTest`.
 
-**Cobertura: 83 % del código lógico** (890 de 1070 líneas, medido el 2026-11-20). La mide JaCoCo: `gradlew createDebugUnitTestCoverageReport` deja el informe en `app/build/reports/coverage/test/debug/index.html`. Se cuenta como código lógico `viewmodel/`, `utils/`, `data/repository/` y `data/remote/`. Quedan fuera las pantallas (`ui/`), el código que Room genera solo (`*_Impl`) y las piezas atadas al teléfono, que se prueban en él: `AppDatabase`, `PuertaPreferencias`, `RetrofitInstance`, `FeriadosInstance`, `Notificaciones`, `QrImagen`, `ComprobanteUtils`, `TamanoPantallaUtils` y `EventosSesion`. Lo que menos cubren las pruebas son los ViewModel de la puerta y de Escanear, que dependen de la cámara.
+**Cobertura: 84 % del código lógico** (1044 de 1234 líneas, medido el 2026-12-04). La mide JaCoCo: `gradlew createDebugUnitTestCoverageReport` deja el informe en `app/build/reports/coverage/test/debug/index.html`. Se cuenta como código lógico `viewmodel/`, `utils/`, `data/repository/` y `data/remote/`. Quedan fuera las pantallas (`ui/`), el código que Room genera solo (`*_Impl`) y las piezas atadas al teléfono, que se prueban en él: `AppDatabase`, `PuertaPreferencias`, `RetrofitInstance`, `FeriadosInstance`, `Notificaciones`, `QrImagen`, `ComprobanteUtils`, `TamanoPantallaUtils` y `EventosSesion`. Lo que menos cubren las pruebas son los ViewModel de la puerta y de Escanear, que dependen de la cámara.
 
-**16 pruebas de pantalla** con Compose UI Test en `app/src/androidTest`, como pide la Guía 15. Muestran la pantalla de verdad y la tocan como lo haría una persona: el Login con sus validaciones y el gesto de 7 toques de la puerta, la sesión vencida, la solicitud enviada, los errores con y sin botón Reintentar, el resultado de la puerta, las tarjetas de reserva y el botón que pasa debajo del campo con letra muy grande. Ninguna depende de la respuesta del servidor. Necesitan un teléfono o un emulador y se ejecutan con `gradlew connectedDebugAndroidTest`.
+**17 pruebas de pantalla** con Compose UI Test en `app/src/androidTest`, como pide la Guía 15. Muestran la pantalla de verdad y la tocan como lo haría una persona: el Login con sus validaciones, sus enlaces a Crear cuenta y Olvidé mi clave y el gesto de 7 toques de la puerta, la sesión vencida, la solicitud enviada, los errores con y sin botón Reintentar, el resultado de la puerta, las tarjetas de reserva y el botón que pasa debajo del campo con letra muy grande. Ninguna depende de la respuesta del servidor. Necesitan un teléfono o un emulador y se ejecutan con `gradlew connectedDebugAndroidTest`.
 
 El backend tiene otras **87 pruebas** propias.
 
@@ -280,9 +307,9 @@ En la presentación el backend corre en el notebook de quien presenta y los tel�
 
 ## APK firmado
 
-El APK de `release` (versión 1.1, `versionCode` 2) se firma con la llave `junta-zarorV2.jks`. La configuración de la firma está en `app/build.gradle.kts` (`signingConfigs`), y lee la ruta del `.jks`, el alias y las claves desde `keystore.properties`, en la raíz del proyecto. Ese archivo no se sube a git: se copia desde `keystore.properties.ejemplo` y se completa. Con él, `gradlew assembleRelease` deja el APK firmado en `app/build/outputs/apk/release/app-release.apk`. Sin él, el release sale sin firmar y se firma desde Android Studio con Build, Generate Signed App Bundle or APK, como se vio en clase.
+El APK de `release` (versión 1.2, `versionCode` 3) se firma con la llave `app/junta-zaror-eft.jks`. La configuración de la firma está en `app/build.gradle.kts` (`signingConfigs`), y lee la ruta del `.jks`, el alias y las claves desde `keystore.properties`, en la raíz del proyecto. Con él, `gradlew assembleRelease` deja el APK firmado en `app/build/outputs/apk/release/app-release.apk`. También se puede firmar desde Android Studio con Build, Generate Signed App Bundle or APK, como se vio en clase, eligiendo ese mismo `.jks`.
 
-El release usa la optimización de R8 y las reglas de `app/proguard-rules.pro`, que conservan los modelos que Gson lee del servidor y las clases de ML Kit. Sin esa última regla el APK se cerraba al abrir la cámara de la puerta. El archivo de llave (`.jks`) y sus claves no están en el repositorio, porque es público: el `.jks` se entrega aparte, en el zip de la evaluación.
+El release usa la optimización de R8 y las reglas de `app/proguard-rules.pro`, que conservan los modelos que Gson lee del servidor y las clases de ML Kit. Sin esa última regla el APK se cerraba al abrir la cámara de la puerta. **Ubicación:** el APK queda en `app/build/outputs/apk/release/app-release.apk`, el `.jks` en `app/junta-zaror-eft.jks` y sus datos en `keystore.properties`. La pauta del EFT pide la llave en el repositorio, funcional y con su configuración. Por eso se creó una llave solo para esta entrega, con una clave que no se usa en ningún otro lado: en una app real la llave nunca se publica, porque quien la tenga puede firmar versiones falsas.
 
 La dirección del servidor se fija al compilar. Para que el APK apunte a la de Tailscale, se escribe `urlServidor=http://100.65.13.28:9090/` en el `gradle.properties` del usuario (`%USERPROFILE%\.gradle\gradle.properties`), no en el del proyecto, y se vuelve a firmar. Sin esa línea el APK usa la del emulador (`10.0.2.2`) y no conecta en un teléfono real. R8 deja un archivo `mapping.txt` junto al APK, que sirve para leer los errores de un APK de `release`.
 
@@ -324,7 +351,7 @@ AppJuntaVecinos/
 │     └─ androidTest/               pruebas de pantalla
 ├─ docs/                            diagrama de arquitectura
 ├─ gradle/libs.versions.toml        versiones de todas las dependencias
-├─ keystore.properties.ejemplo      plantilla de los datos de firma (el real no se sube)
+├─ keystore.properties              datos de la firma del APK (la llave está en app/junta-zaror-eft.jks)
 ├─ build.gradle.kts, settings.gradle.kts, gradlew y gradlew.bat
 ├─ DECISIONES.md
 └─ README.md

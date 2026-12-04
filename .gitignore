@@ -27,7 +27,8 @@ render.experimental.xml
 # Keystore files
 *.jks
 *.keystore
-keystore.properties
+# La llave del EFT sí se sube: la pauta la pide en el repositorio y se creó solo para esta entrega
+!app/junta-zaror-eft.jks
 
 # Google Services (e.g. APIs or Firebase)
 google-services.json
