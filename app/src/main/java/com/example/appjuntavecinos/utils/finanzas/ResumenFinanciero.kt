@@ -10,13 +10,15 @@ data class ResumenFinanciero(
 )
 
 fun calcularResumen(pagos: List<PagoEntity>, mes: String): ResumenFinanciero {
-    val delMes = pagos.filter { it.fecha.startsWith(mes) }
-    val ingresos = delMes.filter { it.tipo == "ARRIENDO" }.sumOf { it.monto }
-    val consumos = delMes.filter { it.tipo == "CONSUMO_BASICO" }
-    val gastos = consumos.sumOf { it.monto }
-    val porCategoria = consumos
+    // Polimorfismo: cada RegistroPago responde por sí mismo cuánto ingresa y cuánto gasta
+    val delMes = pagos.filter { it.fecha.startsWith(mes) }.mapNotNull { it.aRegistroPago() }
+    val ingresos = delMes.sumOf { it.ingreso() }
+    val gastos = delMes.sumOf { it.gasto() }
+    val porCategoria = delMes
+        // No visto en clase: filterIsInstance se queda solo con los elementos de ese tipo (filter y groupBy sí se vieron).
+        .filterIsInstance<PagoConsumo>()
         .groupBy { it.categoria }
         .mapValues { entrada -> entrada.value.sumOf { it.monto } }
-    return ResumenFinanciero(ingresos, gastos, ingresos - gastos,
+    return ResumenFinanciero(ingresos, gastos, delMes.sumOf { it.efectoEnSaldo() },
         porCategoria)
 }
