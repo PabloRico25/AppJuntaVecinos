@@ -78,6 +78,7 @@ fun BannerError(texto: String, modifier: Modifier = Modifier) {
             .border(BorderStroke(1.5.dp, colores.sobreRechazada.copy(alpha = 0.4f)), forma)
             .padding(horizontal = 14.dp, vertical = 12.dp)
             // Un lector de pantalla anuncia el error cuando aparece
+            // No visto en clase: semantics con liveRegion hace que el lector de pantalla lea el aviso cuando aparece (accesibilidad).
             .semantics { liveRegion = LiveRegionMode.Polite },
         verticalAlignment = Alignment.CenterVertically
     ) {

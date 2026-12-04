@@ -114,6 +114,7 @@ fun BloqueConFoto(
             )
             Box(
                 modifier = Modifier.matchParentSize().background(
+                    // No visto en clase: Brush.verticalGradient pinta un degradado; oscurece la foto para que se lea el texto encima.
                     Brush.verticalGradient(colors = listOf(Color(0x14000000), Color(0xE6000000)))
                 )
             )

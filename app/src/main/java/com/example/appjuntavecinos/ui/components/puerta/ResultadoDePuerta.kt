@@ -81,6 +81,7 @@ fun ResultadoDePuerta(resultado: ResultadoPuerta, onToque: () -> Unit) {
             .background(fondo)
             .clickable(onClick = onToque)
             // Un lector de pantalla anuncia el resultado apenas aparece
+            // No visto en clase: semantics con liveRegion hace que el lector de pantalla lea el resultado apenas aparece (accesibilidad).
             .semantics { liveRegion = LiveRegionMode.Assertive }
     ) {
         // Dos círculos decorativos, uno arriba a la derecha y otro abajo a la izquierda

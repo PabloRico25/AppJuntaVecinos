@@ -32,6 +32,7 @@ class PuertaViewModel(application: Application) : AndroidViewModel(application) 
 
     // null mientras se lee lo guardado: así no se ve el Login un instante en una puerta
     val modoPuerta: StateFlow<Boolean?> = preferencias.modoPuerta
+        // No visto en clase: stateIn convierte un Flow (aquí el de DataStore) en un StateFlow que la pantalla puede leer.
         .stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     val salaId: StateFlow<Int> = preferencias.salaId
