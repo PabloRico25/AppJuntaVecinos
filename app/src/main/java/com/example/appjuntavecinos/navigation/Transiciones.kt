@@ -19,9 +19,11 @@ import com.example.appjuntavecinos.utils.interfaz.DURACION_NORMAL_MS
 enum class TipoTransicion { PROFUNDA, PESTANAS, FUNDIDO_LARGO }
 
 private val RUTAS_INTERNAS = setOf(
-    Rutas.NUEVA_RESERVA, Rutas.DETALLE_RESERVA, Rutas.TICKET_QR, Rutas.REGISTRAR_PAGO, Rutas.MOVIMIENTOS
+    Rutas.NUEVA_RESERVA, Rutas.DETALLE_RESERVA, Rutas.TICKET_QR, Rutas.REGISTRAR_PAGO, Rutas.MOVIMIENTOS, Rutas.PERFIL
 )
-private val RUTAS_APARTE = setOf(Rutas.LOGIN, Rutas.SESION_VENCIDA, Rutas.SOLICITUD_ENVIADA)
+private val RUTAS_APARTE = setOf(
+    Rutas.LOGIN, Rutas.REGISTRO, Rutas.RECUPERAR, Rutas.SESION_VENCIDA, Rutas.SOLICITUD_ENVIADA
+)
 
 // Al avanzar manda la pantalla de destino: si es interna, se "entra" a ella
 fun tipoAlAvanzar(desde: String?, hacia: String?): TipoTransicion = when {

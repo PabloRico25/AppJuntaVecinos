@@ -7,10 +7,16 @@ import com.example.appjuntavecinos.data.model.DependenciaComunitariaEntity
 import com.example.appjuntavecinos.data.model.HistorialPago
 import com.example.appjuntavecinos.data.model.IngresoDto
 import com.example.appjuntavecinos.data.model.LoginRequest
+import com.example.appjuntavecinos.data.model.LoginResponse
 import com.example.appjuntavecinos.data.model.NuevaReservaRequest
 import com.example.appjuntavecinos.data.model.NuevoPagoRequest
 import com.example.appjuntavecinos.data.model.PagoEntity
+import com.example.appjuntavecinos.data.model.PerfilRequest
+import com.example.appjuntavecinos.data.model.RecuperarRequest
+import com.example.appjuntavecinos.data.model.RecuperarResponse
+import com.example.appjuntavecinos.data.model.RegistroRequest
 import com.example.appjuntavecinos.data.model.ReservaEntity
+import com.example.appjuntavecinos.data.model.RestablecerRequest
 import com.example.appjuntavecinos.data.model.UsuarioEntity
 import com.example.appjuntavecinos.data.remote.ApiService
 import com.example.appjuntavecinos.data.remote.RetrofitInstance
@@ -35,7 +41,29 @@ class JuntaRepository(private val db: AppDatabase, private val api: ApiService) 
     // Inicia sesión en el servidor: guarda el token para las peticiones siguientes y devuelve el usuario.
     // El servidor nunca envía la clave, por eso queda vacía en el UsuarioEntity de la sesión.
     suspend fun iniciarSesion(correo: String, clave: String): UsuarioEntity {
-        val respuesta = api.login(LoginRequest(correo, clave))
+        return guardarSesion(api.login(LoginRequest(correo, clave)))
+    }
+
+    // Crea una cuenta de vecino y deja la sesión abierta, igual que un inicio de sesión.
+    suspend fun registrar(nombre: String, correo: String, clave: String): UsuarioEntity {
+        return guardarSesion(api.registrar(RegistroRequest(nombre.trim(), correo.trim(), clave)))
+    }
+
+    // Cambia nombre y correo. El servidor responde con un token nuevo, que reemplaza al anterior.
+    suspend fun actualizarPerfil(nombre: String, correo: String): UsuarioEntity {
+        return guardarSesion(api.actualizarPerfil(PerfilRequest(nombre.trim(), correo.trim())))
+    }
+
+    // Recuperación de clave en dos pasos: primero se pide el código y después se cambia la clave con él.
+    suspend fun recuperarClave(correo: String): RecuperarResponse {
+        return api.recuperarClave(RecuperarRequest(correo.trim()))
+    }
+
+    suspend fun restablecerClave(correo: String, codigo: String, claveNueva: String) {
+        api.restablecerClave(RestablecerRequest(correo.trim(), codigo.trim(), claveNueva))
+    }
+
+    private fun guardarSesion(respuesta: LoginResponse): UsuarioEntity {
         SesionToken.token = respuesta.token
         val usuario = respuesta.usuario
         return UsuarioEntity(

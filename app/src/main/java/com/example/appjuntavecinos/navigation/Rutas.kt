@@ -2,6 +2,9 @@ package com.example.appjuntavecinos.navigation
 
 object Rutas {
     const val LOGIN = "login"
+    const val REGISTRO = "registro"
+    const val RECUPERAR = "recuperar_clave"
+    const val PERFIL = "perfil"
     const val MIS_RESERVAS = "mis_reservas"
     const val DISPONIBILIDAD = "disponibilidad"
     const val FINANZAS = "finanzas"

@@ -59,8 +59,11 @@ import com.example.appjuntavecinos.ui.screens.MisReservasScreen
 import com.example.appjuntavecinos.ui.screens.MovimientosScreen
 import com.example.appjuntavecinos.ui.screens.NuevaReservaScreen
 import com.example.appjuntavecinos.ui.screens.PagosScreen
+import com.example.appjuntavecinos.ui.screens.PerfilScreen
 import com.example.appjuntavecinos.ui.screens.PuertaScreen
+import com.example.appjuntavecinos.ui.screens.RecuperarScreen
 import com.example.appjuntavecinos.ui.screens.RegistrarPagoScreen
+import com.example.appjuntavecinos.ui.screens.RegistroScreen
 import com.example.appjuntavecinos.ui.screens.ReservasDirectivaScreen
 import com.example.appjuntavecinos.ui.screens.ResumenScreen
 import com.example.appjuntavecinos.ui.screens.SesionVencidaScreen
@@ -73,7 +76,10 @@ import com.example.appjuntavecinos.utils.notificaciones.mostrarAviso
 import com.example.appjuntavecinos.utils.notificaciones.puedeNotificar
 import com.example.appjuntavecinos.viewmodel.AvisosViewModel
 import com.example.appjuntavecinos.viewmodel.LoginViewModel
+import com.example.appjuntavecinos.viewmodel.PerfilViewModel
 import com.example.appjuntavecinos.viewmodel.PuertaViewModel
+import com.example.appjuntavecinos.viewmodel.RecuperarViewModel
+import com.example.appjuntavecinos.viewmodel.RegistroViewModel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -85,6 +91,9 @@ fun AppNavigation() {
     val rutaActual = entradaActual?.destination?.route
     val loginViewModel: LoginViewModel = viewModel()
     val puertaViewModel: PuertaViewModel = viewModel()
+    val registroViewModel: RegistroViewModel = viewModel()
+    val recuperarViewModel: RecuperarViewModel = viewModel()
+    val perfilViewModel: PerfilViewModel = viewModel()
     val modoPuerta by puertaViewModel.modoPuerta.collectAsState()
     val sesion by loginViewModel.sesion.collectAsState()
     val avisosViewModel: AvisosViewModel = viewModel()
@@ -144,7 +153,8 @@ fun AppNavigation() {
         Rutas.DETALLE_RESERVA,
         Rutas.TICKET_QR,
         Rutas.REGISTRAR_PAGO,
-        Rutas.MOVIMIENTOS
+        Rutas.MOVIMIENTOS,
+        Rutas.PERFIL
     )
     // La Disponibilidad solo es interna para la directiva; para el vecino es una pestaña.
     val esPantallaInterna = rutaActual in rutasInternas ||
@@ -192,6 +202,45 @@ fun AppNavigation() {
                         navController.navigate(rutaInicial) {
                             popUpTo(Rutas.LOGIN) { inclusive = true }
                         }
+                    },
+                    onCrearCuenta = { navController.navigate(Rutas.REGISTRO) },
+                    onOlvidoClave = {
+                        // Parte siempre desde el paso 1, aunque la última vez se haya salido con el botón atrás
+                        recuperarViewModel.reiniciar()
+                        navController.navigate(Rutas.RECUPERAR)
+                    }
+                )
+            }
+            composable(Rutas.REGISTRO) {
+                RegistroScreen(
+                    viewModel = registroViewModel,
+                    // Una cuenta nueva siempre es de vecino: entra directo a sus reservas
+                    onRegistrado = { usuario ->
+                        loginViewModel.establecerSesion(usuario)
+                        navController.navigate(Rutas.MIS_RESERVAS) {
+                            popUpTo(Rutas.LOGIN) { inclusive = true }
+                        }
+                    },
+                    onVolverAlLogin = { navController.popBackStack() }
+                )
+            }
+            composable(Rutas.RECUPERAR) {
+                RecuperarScreen(
+                    viewModel = recuperarViewModel,
+                    onVolverAlLogin = {
+                        recuperarViewModel.reiniciar()
+                        // No visto en clase: popBackStack con una ruta vuelve hasta esa pantalla (sin argumento solo vuelve una).
+                        navController.popBackStack(Rutas.LOGIN, inclusive = false)
+                    }
+                )
+            }
+            composable(Rutas.PERFIL) {
+                PerfilScreen(
+                    viewModel = perfilViewModel,
+                    usuario = sesion,
+                    onGuardado = { usuario ->
+                        loginViewModel.establecerSesion(usuario)
+                        scope.launch { avisos.showSnackbar("Perfil actualizado") }
                     }
                 )
             }
@@ -300,7 +349,8 @@ fun AppNavigation() {
         Box(modifier = Modifier.fillMaxSize())
     } else if (modoPuerta == true) {
         PuertaScreen(viewModel = puertaViewModel)
-    } else if (rutaActual == Rutas.LOGIN || rutaActual == Rutas.SESION_VENCIDA ||
+    } else if (rutaActual == Rutas.LOGIN || rutaActual == Rutas.REGISTRO || rutaActual == Rutas.RECUPERAR ||
+        rutaActual == Rutas.SESION_VENCIDA ||
         rutaActual == Rutas.SOLICITUD_ENVIADA || rutaActual == null
     ) {
         ContenidoCentrado(anchoMaximo) { contenido() }
@@ -362,6 +412,13 @@ fun AppNavigation() {
                                 expanded = menuAbierto,
                                 onDismissRequest = { menuAbierto = false }
                             ) {
+                                DropdownMenuItem(
+                                    text = { Text("Mi perfil") },
+                                    onClick = {
+                                        menuAbierto = false
+                                        navController.navigate(Rutas.PERFIL) { launchSingleTop = true }
+                                    }
+                                )
                                 DropdownMenuItem(
                                     text = { Text("Cerrar sesión") },
                                     onClick = {

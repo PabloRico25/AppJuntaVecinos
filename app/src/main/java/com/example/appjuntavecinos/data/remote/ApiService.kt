@@ -9,7 +9,12 @@ import com.example.appjuntavecinos.data.model.LoginResponse
 import com.example.appjuntavecinos.data.model.NuevaReservaRequest
 import com.example.appjuntavecinos.data.model.NuevoPagoRequest
 import com.example.appjuntavecinos.data.model.PagoEntity
+import com.example.appjuntavecinos.data.model.PerfilRequest
+import com.example.appjuntavecinos.data.model.RecuperarRequest
+import com.example.appjuntavecinos.data.model.RecuperarResponse
+import com.example.appjuntavecinos.data.model.RegistroRequest
 import com.example.appjuntavecinos.data.model.ReservaEntity
+import com.example.appjuntavecinos.data.model.RestablecerRequest
 import com.example.appjuntavecinos.data.model.UsuarioDto
 import retrofit2.Response
 import retrofit2.http.Body
@@ -26,6 +31,19 @@ interface ApiService {
 
     @POST("auth/login")
     suspend fun login(@Body pedido: LoginRequest): LoginResponse
+
+    @POST("auth/registro")
+    suspend fun registrar(@Body pedido: RegistroRequest): LoginResponse
+
+    @POST("auth/recuperar")
+    suspend fun recuperarClave(@Body pedido: RecuperarRequest): RecuperarResponse
+
+    @POST("auth/restablecer")
+    suspend fun restablecerClave(@Body pedido: RestablecerRequest)
+
+    // El servidor sabe quién es por el token. Devuelve un token nuevo porque el nombre y el correo viajan dentro.
+    @PUT("usuarios/yo")
+    suspend fun actualizarPerfil(@Body pedido: PerfilRequest): LoginResponse
 
     @GET("usuarios")
     suspend fun obtenerUsuarios(): List<UsuarioDto>

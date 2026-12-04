@@ -13,6 +13,7 @@ import com.example.appjuntavecinos.ui.theme.AppJuntaVecinosTheme
 import com.example.appjuntavecinos.viewmodel.LoginViewModel
 import com.example.appjuntavecinos.viewmodel.PuertaViewModel
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -28,6 +29,8 @@ class LoginScreenTest {
     val reglaCompose = createComposeRule()
 
     private var loginValido = false
+    private var abrioRegistro = false
+    private var abrioRecuperar = false
 
     private fun mostrarLogin() {
         val aplicacion = ApplicationProvider.getApplicationContext<Application>()
@@ -35,7 +38,13 @@ class LoginScreenTest {
         val puerta = PuertaViewModel(aplicacion)
         reglaCompose.setContent {
             AppJuntaVecinosTheme {
-                LoginScreen(login, puerta, onLoginValido = { loginValido = true })
+                LoginScreen(
+                    login,
+                    puerta,
+                    onLoginValido = { loginValido = true },
+                    onCrearCuenta = { abrioRegistro = true },
+                    onOlvidoClave = { abrioRecuperar = true }
+                )
             }
         }
     }
@@ -94,5 +103,17 @@ class LoginScreenTest {
         repeat(7) { reglaCompose.onNodeWithText("Inicia sesión").performClick() }
 
         reglaCompose.onNodeWithText("Activar modo puerta").assertIsDisplayed()
+    }
+
+    @Test
+    fun losEnlacesDelLoginAbrenElRegistroYLaRecuperacion() {
+        mostrarLogin()
+
+        reglaCompose.onNodeWithText("Crear una cuenta").performClick()
+        reglaCompose.onNodeWithText("Olvidé mi clave").performClick()
+
+        assertTrue(abrioRegistro)
+        assertTrue(abrioRecuperar)
+        assertFalse(loginValido)
     }
 }

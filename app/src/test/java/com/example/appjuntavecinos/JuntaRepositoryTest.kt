@@ -10,6 +10,9 @@ import com.example.appjuntavecinos.data.model.LoginResponse
 import com.example.appjuntavecinos.data.model.NuevaReservaRequest
 import com.example.appjuntavecinos.data.model.NuevoPagoRequest
 import com.example.appjuntavecinos.data.model.PagoEntity
+import com.example.appjuntavecinos.data.model.PerfilRequest
+import com.example.appjuntavecinos.data.model.RegistroRequest
+import com.example.appjuntavecinos.data.model.RestablecerRequest
 import com.example.appjuntavecinos.data.model.ReservaEntity
 import com.example.appjuntavecinos.data.model.UsuarioDto
 import com.example.appjuntavecinos.data.remote.ApiService
@@ -84,6 +87,45 @@ class JuntaRepositoryTest : StringSpec({
         usuario.nombre shouldBe "María Torres"
         usuario.cargo shouldBe "SECRETARIA"
         usuario.clave shouldBe ""
+    }
+
+    "registrar crea la cuenta, guarda el token y devuelve el vecino" {
+        val e = Entorno()
+        SesionToken.token = null
+        val pedido = slot<RegistroRequest>()
+        coEvery { e.api.registrar(capture(pedido)) } returns
+            LoginResponse("token-de-rosa", UsuarioDto(9, "Rosa Díaz", "rosa@zaror.test", "VECINO", ""))
+
+        val usuario = e.repositorio.registrar("  Rosa Díaz ", "rosa@zaror.test", "1234")
+
+        pedido.captured.nombre shouldBe "Rosa Díaz"
+        SesionToken.token shouldBe "token-de-rosa"
+        usuario.rol shouldBe "VECINO"
+        usuario.clave shouldBe ""
+    }
+
+    "actualizar el perfil reemplaza el token por el nuevo" {
+        val e = Entorno()
+        SesionToken.token = "token-viejo"
+        val pedido = slot<PerfilRequest>()
+        coEvery { e.api.actualizarPerfil(capture(pedido)) } returns
+            LoginResponse("token-nuevo", UsuarioDto(1, "Juan Pérez Soto", "juan.perez@zaror.test", "VECINO", ""))
+
+        val usuario = e.repositorio.actualizarPerfil("Juan Pérez Soto", "juan.perez@zaror.test")
+
+        pedido.captured.nombre shouldBe "Juan Pérez Soto"
+        SesionToken.token shouldBe "token-nuevo"
+        usuario.nombre shouldBe "Juan Pérez Soto"
+    }
+
+    "restablecer la clave envía el correo, el código y la clave nueva" {
+        val e = Entorno()
+        val pedido = slot<RestablecerRequest>()
+        coEvery { e.api.restablecerClave(capture(pedido)) } just Runs
+
+        e.repositorio.restablecerClave(" juan.perez@zaror.test", "123456 ", "nueva1")
+
+        pedido.captured shouldBe RestablecerRequest("juan.perez@zaror.test", "123456", "nueva1")
     }
 
     "si el servidor rechaza el login se lanza el error y no queda token" {

@@ -88,6 +88,11 @@ class LoginViewModel(
         }
     }
 
+    // Cuando la sesión nace o cambia fuera del login (registro nuevo o edición del perfil)
+    fun establecerSesion(usuario: UsuarioEntity) {
+        _sesion.value = usuario
+    }
+
     fun cerrarSesion() {
         SesionToken.token = null
         _sesion.value = null

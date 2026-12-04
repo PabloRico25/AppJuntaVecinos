@@ -19,6 +19,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -46,7 +47,9 @@ import com.example.appjuntavecinos.viewmodel.PuertaViewModel
 fun LoginScreen(
     viewModel: LoginViewModel,
     puertaViewModel: PuertaViewModel,
-    onLoginValido: () -> Unit
+    onLoginValido: () -> Unit,
+    onCrearCuenta: () -> Unit,
+    onOlvidoClave: () -> Unit
 ) {
     val estado by viewModel.estado.collectAsState()
     // Al enviar se oculta el teclado: si no, tapa el mensaje de error y el aviso de carga.
@@ -145,6 +148,8 @@ fun LoginScreen(
                 Text("Ingresar")
             }
         }
+        TextButton(onClick = onOlvidoClave) { Text("Olvidé mi clave") }
+        TextButton(onClick = onCrearCuenta) { Text("Crear una cuenta") }
     }
 
 
