@@ -1,6 +1,6 @@
 # Decisiones de diseño y alcance
 
-Este documento explica por qué la app y el backend de Junta Zaror están hechos como están. Sirve para la defensa del Parcial 5. Cada fila dice qué se decidió, qué otra opción había y por qué se eligió esta.
+Este documento explica por qué la app y el backend de Junta Zaror están hechos como están. Sirvió para la defensa del Parcial 5 y sigue al día para el Examen Final Transversal (EFT). Cada fila dice qué se decidió, qué otra opción había y por qué se eligió esta.
 
 ## Datos y conexión
 

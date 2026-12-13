@@ -5,7 +5,7 @@ Aplicación Android para administrar los arriendos de las salas de una junta de 
 | | |
 |---|---|
 | Asignatura | DSY1105 Desarrollo de Aplicaciones Móviles, Duoc UC |
-| Evaluación | Examen Final Transversal (EFT). Continúa el trabajo del Parcial 2 y de los Parcial 4 y 5 |
+| Evaluación | Examen Final Transversal (EFT). Continúa el trabajo del Parcial 2 y de los Parciales 4 y 5 |
 | Integrantes | Pablo Alexander Rico Rodríguez, William Martín Rodríguez Troncoso |
 | Planificación | [Tablero de Trello](https://trello.com/b/Cb8xIwiv/appjuntavecinos-parcial-2) |
 | Otros documentos | [DECISIONES.md](DECISIONES.md): por qué está hecho así. [README del backend](https://github.com/PabloRico25/junta-zaror-backend): endpoints, modelo de datos y cómo encenderlo |
@@ -259,7 +259,7 @@ Si el teléfono ya tenía la app instalada con otra firma, hay que desinstalarla
 
 ## Trabajo colaborativo
 
-Planificación en el [tablero de Trello](https://trello.com/b/Cb8xIwiv/appjuntavecinos-parcial-2). Commits por persona en este repositorio, al 2026-12-03 (`git shortlog -sn --all`): Pablo Rico, 178; William Rodríguez (`williykz`), 6. En el backend: Pablo Rico, 21. El historial completo, con las ramas y los pull requests, está en la pestaña Commits de GitHub.
+Planificación en el [tablero de Trello](https://trello.com/b/Cb8xIwiv/appjuntavecinos-parcial-2). Commits por persona en este repositorio, al 2026-12-13 (`git shortlog -sn --all`): Pablo Rico, 183; William Rodríguez (`williykz`), 6. En el backend: Pablo Rico, 24. El historial completo, con las ramas y los pull requests, está en la pestaña Commits de GitHub.
 
 ## Pruebas
 
@@ -269,9 +269,9 @@ Planificación en el [tablero de Trello](https://trello.com/b/Cb8xIwiv/appjuntav
 
 **17 pruebas de pantalla** con Compose UI Test en `app/src/androidTest`, como pide la Guía 15. Muestran la pantalla de verdad y la tocan como lo haría una persona: el Login con sus validaciones, sus enlaces a Crear cuenta y Olvidé mi clave y el gesto de 7 toques de la puerta, la sesión vencida, la solicitud enviada, los errores con y sin botón Reintentar, el resultado de la puerta, las tarjetas de reserva y el botón que pasa debajo del campo con letra muy grande. Ninguna depende de la respuesta del servidor. Necesitan un teléfono o un emulador y se ejecutan con `gradlew connectedDebugAndroidTest`.
 
-El backend tiene otras **87 pruebas** propias.
+El backend tiene otras **97 pruebas** propias.
 
-**Pruebas en vivo.** El 2026-11-19 y el 2026-11-20 se recorrió la app completa en dos teléfonos reales conectados por Tailscale, con una sesión distinta en cada uno: el login con todos sus errores (incluido el servidor apagado), Nueva reserva con un doble toque en Enviar, el detalle, la cancelación, la disponibilidad con un feriado, Finanzas por mes, la confirmación y el rechazo desde la Secretaría, el registro, la edición y la eliminación de pagos desde la Tesorería, las notificaciones que llegan al otro teléfono y la campana. Antes, en el Parcial 4, el APK de `release` se probó con letra grande, con animaciones reducidas y matando la app en segundo plano, y el modo puerta leyó el QR de un ticket real.
+**Pruebas en vivo.** El 2026-11-19 y el 2026-11-20 se recorrió la app completa en dos teléfonos reales conectados por Tailscale, con una sesión distinta en cada uno: el login con todos sus errores (incluido el servidor apagado), Nueva reserva con un doble toque en Enviar, el detalle, la cancelación, la disponibilidad con un feriado, Finanzas por mes, la confirmación y el rechazo desde la Secretaría, el registro, la edición y la eliminación de pagos desde la Tesorería, las notificaciones que llegan al otro teléfono y la campana. Antes, en el Parcial 4, el APK de `release` se probó con letra grande, con animaciones reducidas y matando la app en segundo plano, y el modo puerta leyó el QR de un ticket real. Para el EFT, el 2026-12-04 se probó en un teléfono real lo nuevo: crear una cuenta, recuperar la clave con el código, entrar con la clave nueva y editar el perfil; ese día también pasaron en el teléfono las 17 pruebas de pantalla.
 
 ## Presentación en sala
 
