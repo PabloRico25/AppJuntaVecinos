@@ -259,7 +259,7 @@ Si el teléfono ya tenía la app instalada con otra firma, hay que desinstalarla
 
 ## Trabajo colaborativo
 
-Planificación en el [tablero de Trello](https://trello.com/b/Cb8xIwiv/appjuntavecinos-parcial-2). Commits por persona en este repositorio, al 2026-12-13 (`git shortlog -sn --all`): Pablo Rico, 183; William Rodríguez (`williykz`), 6. En el backend: Pablo Rico, 24. El historial completo, con las ramas y los pull requests, está en la pestaña Commits de GitHub.
+Planificación en el [tablero de Trello](https://trello.com/b/Cb8xIwiv/appjuntavecinos-parcial-2). Commits por persona en este repositorio, al 2026-12-13 (`git shortlog -sn --all`): Pablo Rico, 184; William Rodríguez (`williykz`), 6. En el backend: Pablo Rico, 25. El historial completo, con las ramas y los pull requests, está en la pestaña Commits de GitHub.
 
 ## Pruebas
 
